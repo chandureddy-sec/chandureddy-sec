@@ -1,0 +1,48 @@
+name: Update Profile Telemetry
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_profile_svgs.py"
+      - ".github/workflows/update-profile.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-telemetry
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate theme-adaptive SVGs and live activity table
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: chandureddy-sec
+        run: python scripts/generate_profile_svgs.py
+
+      - name: Commit updated profile cards if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/generated README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/generated README.md
+            git commit -m "chore(profile): refresh live telemetry cards"
+            git push
+          else
+            echo "No profile telemetry changes detected."
+          fi
