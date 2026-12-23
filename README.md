@@ -209,7 +209,7 @@ Click any card to jump to the repository or live site — or expand the **Intera
 | `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`94cb299`](https://github.com/chandureddy-sec/argus/commit/94cb299027a8e9def41a7acf2f2693d521d7a3df) | chore: ignore local agent tooling dirs and aed-agent binary |
 | `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e3a6207`](https://github.com/chandureddy-sec/argus/commit/e3a6207487b94c418f00d223c622e37a4826f7be) | feat(aed): agent service install, config auto-discovery, client-cert header |
 
-_Auto-synced on `2026-12-22 13:10 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-23 05:58 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
