@@ -201,15 +201,15 @@ Click any card to jump to the repository or live site — or expand the **Intera
 <!-- RECENT_COMMITS_START -->
 | Date | Repository | Commit | Message |
 |---|---|---|---|
+| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`89c2dcf`](https://github.com/chandureddy-sec/argus/commit/89c2dcf6aac3d80ce346dfad6fe8d87cd3819e20) | docs(readme): add colourful Argus hero, workflow, and architecture SVGs |
 | `2026-12-22` | [`profile`](https://github.com/chandureddy-sec/chandureddy-sec) | [`3e391c7`](https://github.com/chandureddy-sec/chandureddy-sec/commit/3e391c74e3ce23f212499028eed12b6edbbe5dfc) | feat(profile): redesign README as live editorial landing page with auto-updating SVG cards |
 | `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`8aefef2`](https://github.com/chandureddy-sec/argus/commit/8aefef29e269251f52446edb94b8de7fac128626) | fix(scan): bound passive DNS stages so active recon runs in both-mode |
 | `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`2d5b826`](https://github.com/chandureddy-sec/argus/commit/2d5b8263e120bc4f37b6bd62a4b5a7af843c8eef) | Merge pull request #1 from chandureddy-sec/feat/google-dns-doh |
 | `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`ffa33cb`](https://github.com/chandureddy-sec/argus/commit/ffa33cb89e76e6f23bdc48c39617d66d85bde1c2) | Merge pull request #2 from chandureddy-sec/style/ui-premium |
 | `2026-11-18` | [`argus`](https://github.com/chandureddy-sec/argus) | [`28585b4`](https://github.com/chandureddy-sec/argus/commit/28585b446fd735118feb985dcf6b1d9588fa8b53) | feat(web): collapsible sidebar + sticky table headers; IA-coherence fixes |
 | `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`94cb299`](https://github.com/chandureddy-sec/argus/commit/94cb299027a8e9def41a7acf2f2693d521d7a3df) | chore: ignore local agent tooling dirs and aed-agent binary |
-| `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e3a6207`](https://github.com/chandureddy-sec/argus/commit/e3a6207487b94c418f00d223c622e37a4826f7be) | feat(aed): agent service install, config auto-discovery, client-cert header |
 
-_Auto-synced on `2026-12-23 05:58 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-23 18:58 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
