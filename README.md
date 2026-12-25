@@ -209,7 +209,7 @@ Click any card to jump to the repository or live site — or expand the **Intera
 | `2026-11-18` | [`argus`](https://github.com/chandureddy-sec/argus) | [`28585b4`](https://github.com/chandureddy-sec/argus/commit/28585b446fd735118feb985dcf6b1d9588fa8b53) | feat(web): collapsible sidebar + sticky table headers; IA-coherence fixes |
 | `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`94cb299`](https://github.com/chandureddy-sec/argus/commit/94cb299027a8e9def41a7acf2f2693d521d7a3df) | chore: ignore local agent tooling dirs and aed-agent binary |
 
-_Auto-synced on `2026-12-25 05:57 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-25 18:42 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
