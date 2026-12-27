@@ -201,15 +201,15 @@ Click any card to jump to the repository or live site — or expand the **Intera
 <!-- RECENT_COMMITS_START -->
 | Date | Repository | Commit | Message |
 |---|---|---|---|
+| `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`158701d`](https://github.com/chandureddy-sec/argus/commit/158701d59333962b7bf03145389738b558986a70) | fix: harden SAST, AED, MISP, ReconX, and worker backoff against post-merge bugs |
+| `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e489ae0`](https://github.com/chandureddy-sec/argus/commit/e489ae0c1f9e5c439688ecb21a36a7d14cdba9c7) | Merge remote-tracking branch 'origin/main' into style/ui-premium |
+| `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`3e09c7a`](https://github.com/chandureddy-sec/argus/commit/3e09c7aba736dd1d3f31e9ecfccf7977cf5ed993) | chore(docker): move semgrep venv before app layers with pip timeout/retries for reliable cached… |
+| `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`cdc6adb`](https://github.com/chandureddy-sec/argus/commit/cdc6adbdafaa0bbc61698e781720f9dd552fa536) | feat(phases-0-5): add alert retries, scheduled OCSF correlation, detection fixtures & provenanc… |
 | `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`89c2dcf`](https://github.com/chandureddy-sec/argus/commit/89c2dcf6aac3d80ce346dfad6fe8d87cd3819e20) | docs(readme): add colourful Argus hero, workflow, and architecture SVGs |
-| `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`8aefef2`](https://github.com/chandureddy-sec/argus/commit/8aefef29e269251f52446edb94b8de7fac128626) | fix(scan): bound passive DNS stages so active recon runs in both-mode |
-| `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`2d5b826`](https://github.com/chandureddy-sec/argus/commit/2d5b8263e120bc4f37b6bd62a4b5a7af843c8eef) | Merge pull request #1 from chandureddy-sec/feat/google-dns-doh |
-| `2026-11-19` | [`argus`](https://github.com/chandureddy-sec/argus) | [`ffa33cb`](https://github.com/chandureddy-sec/argus/commit/ffa33cb89e76e6f23bdc48c39617d66d85bde1c2) | Merge pull request #2 from chandureddy-sec/style/ui-premium |
-| `2026-11-18` | [`argus`](https://github.com/chandureddy-sec/argus) | [`28585b4`](https://github.com/chandureddy-sec/argus/commit/28585b446fd735118feb985dcf6b1d9588fa8b53) | feat(web): collapsible sidebar + sticky table headers; IA-coherence fixes |
-| `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`94cb299`](https://github.com/chandureddy-sec/argus/commit/94cb299027a8e9def41a7acf2f2693d521d7a3df) | chore: ignore local agent tooling dirs and aed-agent binary |
-| `2026-11-11` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e3a6207`](https://github.com/chandureddy-sec/argus/commit/e3a6207487b94c418f00d223c622e37a4826f7be) | feat(aed): agent service install, config auto-discovery, client-cert header |
+| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`9910c49`](https://github.com/chandureddy-sec/argus/commit/9910c49b6778f35b8b2b0dfb4c25f980a023b50b) | docs(readme): add bespoke colourful hero, workflow, and architecture SVGs and simplify layout |
+| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`a292992`](https://github.com/chandureddy-sec/argus/commit/a292992d5aef3c134c38f04f963271268bfd6b63) | docs(readme): redesign GitHub README with workflow, architecture, SAST/MISP highlights, and set… |
 
-_Auto-synced on `2026-12-27 05:41 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-27 18:03 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>

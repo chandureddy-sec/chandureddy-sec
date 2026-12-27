@@ -57,10 +57,10 @@
   <!-- Proportional Language Bar -->
   <rect x="24.0" y="142" width="542.0" height="6" rx="3" fill="#DDD6D1"/>
   <g clip-path="url(#pc-bar-argus-light)">
-    <rect x="24.00" y="142" width="299.44" height="6" fill="#3572A5"/><rect x="323.44" y="142" width="137.61" height="6" fill="#00ADD8"/><rect x="461.05" y="142" width="99.25" height="6" fill="#3178C6"/><rect x="560.30" y="142" width="2.00" height="6" fill="#D84B28"/>
+    <rect x="24.00" y="142" width="303.77" height="6" fill="#3572A5"/><rect x="327.77" y="142" width="127.77" height="6" fill="#00ADD8"/><rect x="455.54" y="142" width="104.40" height="6" fill="#3178C6"/><rect x="559.94" y="142" width="2.00" height="6" fill="#D84B28"/>
   </g>
 
   <!-- Footer -->
-  <text x="24" y="176" class="mono" font-size="10.5" font-weight="500" fill="#7A6E6E">78 COMMITS · PUSHED 2026-12-23</text>
+  <text x="24" y="176" class="mono" font-size="10.5" font-weight="500" fill="#7A6E6E">92 COMMITS · PUSHED 2026-12-27</text>
   <text x="566" y="176" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#1A1818">VIEW REPO ↗</text>
 </svg>
