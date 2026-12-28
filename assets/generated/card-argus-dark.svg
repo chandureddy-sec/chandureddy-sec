@@ -57,7 +57,7 @@
   <!-- Proportional Language Bar -->
   <rect x="24.0" y="142" width="542.0" height="6" rx="3" fill="#2B2626"/>
   <g clip-path="url(#pc-bar-argus-dark)">
-    <rect x="24.00" y="142" width="303.77" height="6" fill="#3572A5"/><rect x="327.77" y="142" width="127.77" height="6" fill="#00ADD8"/><rect x="455.54" y="142" width="104.40" height="6" fill="#3178C6"/><rect x="559.94" y="142" width="2.00" height="6" fill="#D84B28"/>
+    <rect x="24.00" y="142" width="304.33" height="6" fill="#3572A5"/><rect x="328.33" y="142" width="126.13" height="6" fill="#00ADD8"/><rect x="454.46" y="142" width="105.56" height="6" fill="#3178C6"/><rect x="560.02" y="142" width="2.00" height="6" fill="#D84B28"/>
   </g>
 
   <!-- Footer -->
