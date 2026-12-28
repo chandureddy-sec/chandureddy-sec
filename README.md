@@ -201,15 +201,15 @@ Click any card to jump to the repository or live site — or expand the **Intera
 <!-- RECENT_COMMITS_START -->
 | Date | Repository | Commit | Message |
 |---|---|---|---|
+| `2026-12-28` | [`argus`](https://github.com/chandureddy-sec/argus) | [`d949b1b`](https://github.com/chandureddy-sec/argus/commit/d949b1b285f1dd7feee377fb528d0a53c9a328f5) | feat(sast): add persistent scan history, baseline diff, SARIF 2.1.0 export, and CycloneDX SBOM |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`158701d`](https://github.com/chandureddy-sec/argus/commit/158701d59333962b7bf03145389738b558986a70) | fix: harden SAST, AED, MISP, ReconX, and worker backoff against post-merge bugs |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e489ae0`](https://github.com/chandureddy-sec/argus/commit/e489ae0c1f9e5c439688ecb21a36a7d14cdba9c7) | Merge remote-tracking branch 'origin/main' into style/ui-premium |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`3e09c7a`](https://github.com/chandureddy-sec/argus/commit/3e09c7aba736dd1d3f31e9ecfccf7977cf5ed993) | chore(docker): move semgrep venv before app layers with pip timeout/retries for reliable cached… |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`cdc6adb`](https://github.com/chandureddy-sec/argus/commit/cdc6adbdafaa0bbc61698e781720f9dd552fa536) | feat(phases-0-5): add alert retries, scheduled OCSF correlation, detection fixtures & provenanc… |
 | `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`89c2dcf`](https://github.com/chandureddy-sec/argus/commit/89c2dcf6aac3d80ce346dfad6fe8d87cd3819e20) | docs(readme): add colourful Argus hero, workflow, and architecture SVGs |
 | `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`9910c49`](https://github.com/chandureddy-sec/argus/commit/9910c49b6778f35b8b2b0dfb4c25f980a023b50b) | docs(readme): add bespoke colourful hero, workflow, and architecture SVGs and simplify layout |
-| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`a292992`](https://github.com/chandureddy-sec/argus/commit/a292992d5aef3c134c38f04f963271268bfd6b63) | docs(readme): redesign GitHub README with workflow, architecture, SAST/MISP highlights, and set… |
 
-_Auto-synced on `2026-12-27 18:03 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-28 06:24 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
