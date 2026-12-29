@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate light & dark theme-adaptive SVGs and live activity markdown
+"""Generate animated Obsidian Slate light/dark adaptive SVGs and live telemetry
 for the chandureddy-sec GitHub profile README.
 
 Uses ONLY public GitHub API data (never reads or exposes private repositories)
@@ -14,7 +14,6 @@ import json
 import os
 import re
 import subprocess
-import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,45 +24,61 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "assets" / "generated"
 README_PATH = REPO_ROOT / "README.md"
 
-FONT_SANS = "'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "'IBM Plex Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif"
+FONT_MONO = "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 THEMES: dict[str, dict[str, Any]] = {
     "light": {
-        "bg": "#E8E4E0",
-        "card": "#F4F1EE",
-        "card_alt": "#EBE6E2",
-        "border": "#CFC6C1",
-        "border_soft": "#DDD6D1",
-        "ink": "#1A1818",
-        "steel": "#5E5252",
-        "muted": "#7A6E6E",
-        "track": "#DDD6D1",
-        "accent": "#B3261E",
-        "accent_soft": "#F2DBD8",
+        "bg": "#F8FAFC",
+        "bg2": "#EEF2F7",
+        "card": "#FFFFFF",
+        "card_alt": "#F1F5F9",
+        "border": "#CBD5E1",
+        "border_soft": "#E2E8F0",
+        "ink": "#0F172A",
+        "steel": "#334155",
+        "muted": "#64748B",
+        "track": "#E2E8F0",
+        "emerald": "#059669",
+        "emerald_soft": "#DCFCE7",
+        "cyan": "#0284C7",
+        "cyan_soft": "#E0F2FE",
+        "violet": "#7C3AED",
+        "violet_soft": "#EDE9FE",
+        "amber": "#D97706",
+        "amber_soft": "#FEF3C7",
+        "rose": "#E11D48",
+        "rose_soft": "#FFE4E6",
         "accent_ink": "#FFFFFF",
-        "live": "#2E8B57",
-        "live_soft": "#D9ECE0",
-        "node_bg": "#E5DFDA",
-        "heat": ["#E2DBD6", "#DFB6B1", "#D07C75", "#C04B42", "#8F1D17"],
+        "node_bg": "#F1F5F9",
+        "grid_op": "0.55",
+        "heat": ["#E2E8F0", "#A7F3D0", "#34D399", "#059669", "#065F46"],
     },
     "dark": {
-        "bg": "#141212",
-        "card": "#1D1A1A",
-        "card_alt": "#242020",
-        "border": "#3A3333",
-        "border_soft": "#2E2828",
-        "ink": "#EFEBE8",
-        "steel": "#B8ADAD",
-        "muted": "#8C8080",
-        "track": "#2B2626",
-        "accent": "#E04F45",
-        "accent_soft": "#381D1B",
-        "accent_ink": "#141212",
-        "live": "#3FB950",
-        "live_soft": "#193020",
-        "node_bg": "#292424",
-        "heat": ["#262222", "#522320", "#82312B", "#B83E35", "#E04F45"],
+        "bg": "#080D14",
+        "bg2": "#0D1622",
+        "card": "#0F1824",
+        "card_alt": "#142030",
+        "border": "#1E2D3D",
+        "border_soft": "#172434",
+        "ink": "#F8FAFC",
+        "steel": "#CBD5E1",
+        "muted": "#94A3B8",
+        "track": "#162231",
+        "emerald": "#10B981",
+        "emerald_soft": "#0B2E26",
+        "cyan": "#22D3EE",
+        "cyan_soft": "#0B2B38",
+        "violet": "#A78BFA",
+        "violet_soft": "#221A3D",
+        "amber": "#FBBF24",
+        "amber_soft": "#32250C",
+        "rose": "#FB7185",
+        "rose_soft": "#351520",
+        "accent_ink": "#080D14",
+        "node_bg": "#152233",
+        "grid_op": "0.35",
+        "heat": ["#131F2D", "#0E4435", "#0B7556", "#10B981", "#6EE7B7"],
     },
 }
 
@@ -71,42 +86,15 @@ LANG_COLORS: dict[str, str] = {
     "Python": "#3572A5",
     "Go": "#00ADD8",
     "TypeScript": "#3178C6",
-    "JavaScript": "#D9B62B",
-    "HTML": "#D84B28",
-    "CSS": "#6B4E9B",
-    "PowerShell": "#3E6FB0",
-    "Shell": "#4E9A4E",
-    "Dockerfile": "#386475",
-    "Makefile": "#527B30",
-    "Batchfile": "#7A8233",
-    "Mako": "#7E858D",
-}
-
-PROJECT_META: dict[str, dict[str, str]] = {
-    "argus": {
-        "title": "Argus",
-        "badge": "FLAGSHIP",
-        "subtitle": "Attack-surface recon & threat intel",
-        "line1": "Self-hosted platform uniting ReconX (Go) and ThreatLens",
-        "line2": "(FastAPI) with a React/TS console, 12+ feeds & TLP/2FA.",
-        "tags": "Go · Python · TypeScript · Docker",
-    },
-    "Network-Traffic-Filtering-Intrusion-Detection-System-NTF-IDS-": {
-        "title": "NTF-IDS",
-        "badge": "MIT · LAB",
-        "subtitle": "Network intrusion detection prototypes",
-        "line1": "Three Python experiments: Scapy + Random Forest (Flask),",
-        "line2": "LSTM + Gemini (Streamlit), and PyTorch LSTM-DQN agent.",
-        "tags": "Python · Scapy · scikit-learn · PyTorch",
-    },
-    "chandureddy-sec.github.io": {
-        "title": "Portfolio Site",
-        "badge": "LIVE SITE",
-        "subtitle": "chandureddy-sec.github.io",
-        "line1": "One static warm-stone page with self-hosted Onest fonts,",
-        "line2": "zero trackers, dark/light toggle, and a downloadable PDF.",
-        "tags": "HTML · CSS · Zero Trackers",
-    },
+    "JavaScript": "#F59E0B",
+    "HTML": "#E34C26",
+    "CSS": "#8B5CF6",
+    "PowerShell": "#38BDF8",
+    "Shell": "#10B981",
+    "Dockerfile": "#0EA5E9",
+    "Makefile": "#22C55E",
+    "Batchfile": "#94A3B8",
+    "Mako": "#A78BFA",
 }
 
 
@@ -196,8 +184,6 @@ def count_commits(repo_name: str, default_branch: str) -> int:
 
 
 def short_repo(name: str) -> str:
-    if name == "Network-Traffic-Filtering-Intrusion-Detection-System-NTF-IDS-":
-        return "NTF-IDS"
     if name == "chandureddy-sec.github.io":
         return "portfolio"
     if name == USERNAME:
@@ -206,7 +192,6 @@ def short_repo(name: str) -> str:
 
 
 def calc_streaks(days: list[dict[str, Any]]) -> tuple[int, int]:
-    """Return (longest_streak, active_days) from sorted contribution day list."""
     longest = 0
     cur = 0
     active = 0
@@ -291,7 +276,7 @@ def collect_data() -> ProfileData:
 
         try:
             recent, _ = rest_get(
-                f"repos/{USERNAME}/{name}/commits?sha={branch}&per_page=8"
+                f"repos/{USERNAME}/{name}/commits?sha={branch}&per_page=10"
             )
             for c in recent:
                 msg = (c.get("commit", {}).get("message") or "").splitlines()[0].strip()
@@ -312,15 +297,13 @@ def collect_data() -> ProfileData:
             pass
 
     all_commits.sort(key=lambda x: x["ts"], reverse=True)
-    # Deduplicate automated profile-refresh commits so real code work shines
     filtered_commits = [
         c
         for c in all_commits
         if not c["message"].lower().startswith("chore(profile): refresh live")
     ]
-    recent_commits = (filtered_commits or all_commits)[:7]
+    recent_commits = (filtered_commits or all_commits)[:8]
 
-    # Contribution calendar (public only via user() query)
     weeks: list[dict[str, Any]] = []
     total_contributions = total_public_commits
     total_prs = 0
@@ -358,7 +341,6 @@ def collect_data() -> ProfileData:
 
     flat_days = [d for w in weeks for d in w.get("contributionDays", [])]
     longest_streak, active_days = calc_streaks(flat_days)
-
     sorted_langs = sorted(lang_totals.items(), key=lambda kv: kv[1], reverse=True)
     total_lang_bytes = sum(v for _, v in sorted_langs)
 
@@ -380,34 +362,66 @@ def collect_data() -> ProfileData:
     )
 
 
-def svg_style_common(t: dict[str, Any]) -> str:
+def svg_defs_common(t: dict[str, Any], theme_name: str) -> str:
     return f"""
+    <linearGradient id="prism-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['emerald']}"/>
+      <stop offset="38%" stop-color="{t['cyan']}"/>
+      <stop offset="72%" stop-color="{t['violet']}"/>
+      <stop offset="100%" stop-color="{t['rose']}"/>
+    </linearGradient>
+    <linearGradient id="bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['bg']}"/>
+      <stop offset="100%" stop-color="{t['bg2']}"/>
+    </linearGradient>
     <style>
       .sans {{ font-family: {FONT_SANS}; }}
       .mono {{ font-family: {FONT_MONO}; }}
       @keyframes pulseDot {{
         0%, 100% {{ opacity: 1; transform: scale(1); }}
-        50% {{ opacity: 0.45; transform: scale(0.92); }}
+        50% {{ opacity: 0.4; transform: scale(0.85); }}
       }}
-      @keyframes pulseRing {{
-        0% {{ opacity: 0.7; stroke-width: 1.5; r: 10; }}
-        100% {{ opacity: 0; stroke-width: 0.5; r: 22; }}
+      @keyframes pingRing {{
+        0% {{ transform: scale(0.7); opacity: 0.75; }}
+        100% {{ transform: scale(2.3); opacity: 0; }}
+      }}
+      @keyframes radarSpin {{
+        from {{ transform: rotate(0deg); }}
+        to {{ transform: rotate(360deg); }}
+      }}
+      @keyframes dashFlow {{
+        to {{ stroke-dashoffset: -28; }}
       }}
       @keyframes barReveal {{
-        from {{ opacity: 0.25; transform: scaleX(0); }}
+        from {{ opacity: 0.2; transform: scaleX(0); }}
         to {{ opacity: 1; transform: scaleX(1); }}
       }}
       @keyframes sweep {{
         0% {{ transform: translateX(-160px); opacity: 0; }}
-        15% {{ opacity: 0.14; }}
-        85% {{ opacity: 0.14; }}
+        15% {{ opacity: 0.22; }}
+        85% {{ opacity: 0.22; }}
         100% {{ transform: translateX(820px); opacity: 0; }}
       }}
-      .live-dot {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.2s ease-in-out infinite; }}
+      @keyframes shimmer {{
+        0% {{ transform: translateX(-120%); }}
+        100% {{ transform: translateX(120%); }}
+      }}
+      @keyframes cardGlow {{
+        0%, 100% {{ opacity: 0.55; }}
+        50% {{ opacity: 1; }}
+      }}
+      .live-dot {{ transform-box: fill-box; transform-origin: center; animation: pulseDot 2.1s ease-in-out infinite; }}
+      .ping-ring {{ transform-box: fill-box; transform-origin: center; animation: pingRing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }}
+      .radar-sweep {{ transform-origin: 0px 0px; animation: radarSpin 8.5s linear infinite; }}
+      .flow-line {{ stroke-dasharray: 6 8; animation: dashFlow 1.8s linear infinite; }}
       .bar-anim {{ transform-box: fill-box; transform-origin: left center; animation: barReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-      .scan-beam {{ animation: sweep 7.5s linear infinite; }}
+      .scan-beam {{ animation: sweep 7s linear infinite; }}
+      .prism-sheen {{ animation: shimmer 4.5s ease-in-out infinite; }}
+      .glow-pulse {{ animation: cardGlow 2.8s ease-in-out infinite; }}
       @media (prefers-reduced-motion: reduce) {{
-        .live-dot, .bar-anim, .scan-beam {{ animation: none !important; }}
+        .live-dot, .ping-ring, .radar-sweep, .flow-line, .bar-anim, .scan-beam, .prism-sheen, .glow-pulse {{
+          animation: none !important;
+        }}
       }}
     </style>
     """
@@ -426,87 +440,130 @@ def render_hero(data: ProfileData, theme_name: str) -> str:
     sy = 104
     for i, (num, title, desc, is_hl) in enumerate(steps):
         if i < len(steps) - 1:
-            line_col = t["accent"] if (is_hl or i == 1) else t["border"]
+            line_col = t["rose"] if (is_hl or i == 1) else t["border"]
+            cls = ' class="flow-line"' if (is_hl or i == 1) else ""
             step_svg.append(
-                f'<line x1="794" y1="{sy + 18}" x2="794" y2="{sy + 48}" stroke="{line_col}" stroke-width="1.5"/>'
+                f'<line x1="794" y1="{sy + 20}" x2="794" y2="{sy + 48}" stroke="{line_col}" stroke-width="1.6"{cls}/>'
             )
         if is_hl:
             step_svg.append(
-                f'<rect x="768" y="{sy - 8}" width="372" height="44" rx="10" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.2"/>'
-                f'<rect x="778" y="{sy}" width="32" height="28" rx="6" fill="{t["accent"]}"/>'
-                f'<text x="794" y="{sy + 19}" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="{t["accent_ink"]}">{num}</text>'
+                f'<rect x="766" y="{sy - 8}" width="376" height="44" rx="11" fill="{t["rose_soft"]}" stroke="{t["rose"]}" stroke-width="1.3" class="glow-pulse"/>'
+                f'<rect x="776" y="{sy}" width="34" height="28" rx="7" fill="{t["rose"]}"/>'
+                f'<text x="793" y="{sy + 19}" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="{t["accent_ink"]}">{num}</text>'
                 f'<text x="822" y="{sy + 12}" class="sans" font-size="14" font-weight="700" fill="{t["ink"]}">{esc(title)}</text>'
-                f'<text x="822" y="{sy + 27}" class="mono" font-size="10.5" fill="{t["accent"]}">{esc(desc)}</text>'
-                f'<circle cx="1118" cy="{sy + 14}" r="4.5" fill="{t["accent"]}" class="live-dot"/>'
+                f'<text x="822" y="{sy + 27}" class="mono" font-size="10.5" fill="{t["rose"]}">{esc(desc)}</text>'
+                f'<circle cx="1120" cy="{sy + 14}" r="4.5" fill="{t["rose"]}" class="ping-ring"/>'
+                f'<circle cx="1120" cy="{sy + 14}" r="4" fill="{t["rose"]}" class="live-dot"/>'
             )
         else:
             step_svg.append(
-                f'<rect x="778" y="{sy}" width="32" height="28" rx="6" fill="{t["node_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
-                f'<text x="794" y="{sy + 19}" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="{t["steel"]}">{num}</text>'
+                f'<rect x="776" y="{sy}" width="34" height="28" rx="7" fill="{t["node_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+                f'<text x="793" y="{sy + 19}" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="{t["steel"]}">{num}</text>'
                 f'<text x="822" y="{sy + 12}" class="sans" font-size="13.5" font-weight="600" fill="{t["ink"]}">{esc(title)}</text>'
                 f'<text x="822" y="{sy + 27}" class="mono" font-size="10.5" fill="{t["muted"]}">{esc(desc)}</text>'
             )
         sy += 48
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-label="E Chandu Reddy — SOC Analyst (L1) and Security Tool Builder">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="378" viewBox="0 0 1200 378" role="img" aria-label="E Chandu Reddy — SOC Analyst (L1) and Security Tool Builder">
   <defs>
-    {svg_style_common(t)}
+    {svg_defs_common(t, theme_name)}
     <pattern id="grid-{theme_name}" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{t['border_soft']}" stroke-width="0.7" opacity="0.55"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{t['border_soft']}" stroke-width="0.8" opacity="{t['grid_op']}"/>
     </pattern>
+    <radialGradient id="glow-em-{theme_name}" cx="14%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="{t['emerald']}" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cy-{theme_name}" cx="62%" cy="85%" r="36%">
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep-grad-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{t['emerald']}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="{t['emerald']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="hero-clip-{theme_name}">
+      <rect width="1200" height="378" rx="22"/>
+    </clipPath>
   </defs>
 
-  <rect x="0.75" y="0.75" width="1198.5" height="368.5" rx="22" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <rect x="1" y="1" width="1198" height="368" rx="22" fill="url(#grid-{theme_name})"/>
+  <g clip-path="url(#hero-clip-{theme_name})">
+    <rect width="1200" height="378" fill="url(#bg-{theme_name})"/>
+    <rect width="1200" height="378" fill="url(#grid-{theme_name})"/>
+    <rect width="1200" height="378" fill="url(#glow-em-{theme_name})"/>
+    <rect width="1200" height="378" fill="url(#glow-cy-{theme_name})"/>
 
-  <!-- Status Pill -->
-  <rect x="44" y="34" width="382" height="30" rx="15" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <circle cx="62" cy="49" r="5" fill="{t['live']}" class="live-dot"/>
-  <text x="76" y="53.5" class="mono" font-size="11.5" font-weight="500" fill="{t['ink']}" letter-spacing="0.3">OPEN TO SOC · VAPT · JUNIOR PENTEST</text>
+    <!-- Ambient rotating radar behind typography -->
+    <g transform="translate(610, 190)" fill="none" opacity="0.52">
+      <circle r="190" stroke="{t['border']}" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle r="135" stroke="{t['emerald']}" stroke-opacity="0.25" stroke-width="1"/>
+      <circle r="80" stroke="{t['cyan']}" stroke-opacity="0.25" stroke-width="1"/>
+      <g class="radar-sweep">
+        <path d="M 0 0 L 140 -100 A 172 172 0 0 1 172 0 Z" fill="url(#sweep-grad-{theme_name})"/>
+      </g>
+      <circle cx="95" cy="-42" r="4" fill="{t['emerald']}" class="live-dot"/>
+      <circle cx="-55" cy="60" r="3.5" fill="{t['cyan']}" class="live-dot" style="animation-delay:0.8s"/>
+      <circle cx="42" cy="88" r="3.5" fill="{t['violet']}" class="live-dot" style="animation-delay:1.4s"/>
+    </g>
 
-  <!-- Handle tag -->
-  <text x="44" y="96" class="mono" font-size="12" font-weight="500" fill="{t['accent']}" letter-spacing="0.8">~/CHANDUREDDY-SEC  ·  HYDERABAD, IN</text>
+    <!-- Status Pill -->
+    <rect x="44" y="34" width="386" height="30" rx="15" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+    <circle cx="62" cy="49" r="5" fill="{t['emerald']}" class="ping-ring"/>
+    <circle cx="62" cy="49" r="4.5" fill="{t['emerald']}" class="live-dot"/>
+    <text x="76" y="53.5" class="mono" font-size="11.2" font-weight="600" fill="{t['ink']}" letter-spacing="0.4">OPEN TO SOC · VAPT · JUNIOR PENTEST</text>
 
-  <!-- Main Heading -->
-  <text x="44" y="160" class="sans" font-size="60" font-weight="800" fill="{t['ink']}" letter-spacing="-1.8">E Chandu</text>
-  <text x="44" y="218" class="sans" font-size="60" font-weight="800" fill="{t['ink']}" letter-spacing="-1.8">Reddy<tspan fill="{t['accent']}">.</tspan></text>
+    <!-- Handle tag -->
+    <text x="44" y="96" class="mono" font-size="12" font-weight="600" fill="{t['emerald']}" letter-spacing="0.9">~/CHANDUREDDY-SEC  ·  HYDERABAD, IN</text>
 
-  <!-- Value Proposition -->
-  <text x="44" y="258" class="sans" font-size="16.5" font-weight="400" fill="{t['steel']}">I work the alert queue as a <tspan font-weight="600" fill="{t['ink']}">SOC analyst (L1)</tspan> and build recon</text>
-  <text x="44" y="282" class="sans" font-size="16.5" font-weight="400" fill="{t['steel']}">tooling &amp; attack labs to understand what triggers the alerts.</text>
+    <!-- Main Heading -->
+    <text x="44" y="162" class="sans" font-size="60" font-weight="800" fill="{t['ink']}" letter-spacing="-1.8">E Chandu</text>
+    <text x="44" y="220" class="sans" font-size="60" font-weight="800" fill="{t['ink']}" letter-spacing="-1.8">Reddy<tspan fill="{t['emerald']}">.</tspan></text>
 
-  <!-- Bottom Telemetry Strip -->
-  <line x1="44" y1="308" x2="710" y2="308" stroke="{t['border']}" stroke-width="1"/>
-  <text x="44" y="334" class="mono" font-size="11" fill="{t['muted']}">ROLE</text>
-  <text x="86" y="334" class="mono" font-size="11" font-weight="600" fill="{t['ink']}">GBB (SOC L1 Intern)</text>
-  <text x="242" y="334" class="mono" font-size="11" fill="{t['border']}">|</text>
-  <text x="258" y="334" class="mono" font-size="11" fill="{t['muted']}">DEGREE</text>
-  <text x="312" y="334" class="mono" font-size="11" font-weight="600" fill="{t['ink']}">B.Tech Cyber · 8.04</text>
-  <text x="466" y="334" class="mono" font-size="11" fill="{t['border']}">|</text>
-  <text x="482" y="334" class="mono" font-size="11" fill="{t['muted']}">SYNC</text>
-  <text x="520" y="334" class="mono" font-size="11" font-weight="600" fill="{t['ink']}">{esc(data.updated_date)}</text>
+    <!-- Value Proposition -->
+    <text x="44" y="260" class="sans" font-size="16.5" font-weight="400" fill="{t['steel']}">I work the alert queue as a <tspan font-weight="700" fill="{t['ink']}">SOC analyst (L1)</tspan> and build security</text>
+    <text x="44" y="284" class="sans" font-size="16.5" font-weight="400" fill="{t['steel']}">platforms &amp; attack labs to understand what triggers the alerts.</text>
 
-  <!-- Right Panel: How I work an alert -->
-  <rect x="748" y="28" width="414" height="314" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
-  <text x="778" y="60" class="sans" font-size="16" font-weight="700" fill="{t['ink']}">How I work an alert</text>
-  <text x="778" y="79" class="mono" font-size="10.5" fill="{t['muted']}">THE STEP I NEVER SKIP IS HIGHLIGHTED</text>
-  {''.join(step_svg)}
+    <!-- Bottom Telemetry Strip -->
+    <line x1="44" y1="312" x2="710" y2="312" stroke="{t['border']}" stroke-width="1"/>
+    <text x="44" y="338" class="mono" font-size="10.8" fill="{t['muted']}">ROLE</text>
+    <text x="86" y="338" class="mono" font-size="10.8" font-weight="600" fill="{t['ink']}">GBB (SOC L1 Intern)</text>
+    <text x="242" y="338" class="mono" font-size="10.8" fill="{t['border']}">|</text>
+    <text x="258" y="338" class="mono" font-size="10.8" fill="{t['muted']}">DEGREE</text>
+    <text x="312" y="338" class="mono" font-size="10.8" font-weight="600" fill="{t['ink']}">B.Tech Cyber · 8.04</text>
+    <text x="466" y="338" class="mono" font-size="10.8" fill="{t['border']}">|</text>
+    <text x="482" y="338" class="mono" font-size="10.8" fill="{t['muted']}">SYNC</text>
+    <text x="520" y="338" class="mono" font-size="10.8" font-weight="600" fill="{t['cyan']}">{esc(data.updated_date)}</text>
+
+    <!-- Right Panel: How I work an alert -->
+    <rect x="748" y="28" width="414" height="318" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+    <text x="776" y="60" class="sans" font-size="16" font-weight="700" fill="{t['ink']}">How I work an alert</text>
+    <text x="776" y="79" class="mono" font-size="10" fill="{t['muted']}" letter-spacing="0.4">THE STEP I NEVER SKIP IS HIGHLIGHTED</text>
+    {''.join(step_svg)}
+
+    <!-- Bottom Prism Accent Bar with Animated Sheen -->
+    <rect x="0" y="373" width="1200" height="5" fill="url(#prism-{theme_name})"/>
+    <rect x="0" y="373" width="320" height="5" fill="#FFFFFF" opacity="0.35" class="prism-sheen"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="376.5" rx="21.5" fill="none" stroke="{t['border']}" stroke-width="1.4"/>
 </svg>
 """
 
 
-def render_pill(label: str, icon_path: str, theme_name: str, accent: bool = False) -> str:
+def render_pill(label: str, icon_path: str, theme_name: str, tone: str = "neutral") -> str:
     t = THEMES[theme_name]
-    fill = t["accent"] if accent else t["card"]
-    stroke = t["accent"] if accent else t["border"]
-    fg = t["accent_ink"] if accent else t["ink"]
-    width = max(118, int(len(label) * 8.2 + 54))
+    if tone == "emerald":
+        fill, stroke, fg = t["emerald"], t["emerald"], t["accent_ink"]
+    elif tone == "cyan":
+        fill, stroke, fg = t["card"], t["cyan"], t["cyan"]
+    else:
+        fill, stroke, fg = t["card"], t["border"], t["ink"]
+    width = max(122, int(len(label) * 8.1 + 54))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="38" viewBox="0 0 {width} 38" role="img" aria-label="{esc(label)}">
   <rect x="0.75" y="0.75" width="{width - 1.5}" height="36.5" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>
   <g transform="translate(14, 11) scale(0.67)" fill="none" stroke="{fg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     {icon_path}
   </g>
-  <text x="38" y="23.5" font-family="{FONT_MONO}" font-size="12" font-weight="600" fill="{fg}">{esc(label)}</text>
+  <text x="38" y="23.5" font-family="{FONT_MONO}" font-size="11.8" font-weight="600" fill="{fg}">{esc(label)}</text>
 </svg>
 """
 
@@ -553,30 +610,26 @@ def render_activity(data: ProfileData, theme_name: str) -> str:
                 f'<title>{esc(d.get("date",""))}: {cnt} contribution{"s" if cnt != 1 else ""}</title></rect>'
             )
 
-    day_labels = [
-        (1, "Mon"),
-        (3, "Wed"),
-        (5, "Fri"),
-    ]
     day_labels_svg = "".join(
         f'<text x="{start_x - 8:.1f}" y="{start_y + wd * (cell + gap) + 9:.1f}" text-anchor="end" class="mono" font-size="9" fill="{t["muted"]}">{lbl}</text>'
-        for wd, lbl in day_labels
+        for wd, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri"))
     )
 
     kpis = [
-        ("CONTRIBUTIONS", str(data.total_contributions)),
-        ("PUBLIC COMMITS", str(data.total_public_commits)),
-        ("ACTIVE DAYS", str(data.active_days)),
-        ("BEST STREAK", f"{data.longest_streak}d"),
-        ("PUBLIC REPOS", str(data.public_repos)),
+        ("CONTRIBUTIONS", str(data.total_contributions), t["emerald"]),
+        ("PUBLIC COMMITS", str(data.total_public_commits), t["cyan"]),
+        ("ACTIVE DAYS", str(data.active_days), t["violet"]),
+        ("BEST STREAK", f"{data.longest_streak}d", t["amber"]),
+        ("PUBLIC REPOS", str(data.public_repos), t["rose"]),
     ]
     kpi_svg = []
     kx = 24
     kw = 138
-    for label, val in kpis:
+    for label, val, accent in kpis:
         kpi_svg.append(
             f'<rect x="{kx}" y="48" width="{kw}" height="52" rx="10" fill="{t["card_alt"]}" stroke="{t["border_soft"]}" stroke-width="1"/>'
-            f'<text x="{kx + 12}" y="66" class="mono" font-size="9" font-weight="500" fill="{t["muted"]}" letter-spacing="0.5">{label}</text>'
+            f'<rect x="{kx + 12}" y="48" width="32" height="2.5" rx="1.25" fill="{accent}"/>'
+            f'<text x="{kx + 12}" y="66" class="mono" font-size="9" font-weight="500" fill="{t["muted"]}" letter-spacing="0.45">{label}</text>'
             f'<text x="{kx + 12}" y="89" class="sans" font-size="21" font-weight="800" fill="{t["ink"]}">{esc(val)}</text>'
         )
         kx += kw + 10
@@ -600,22 +653,22 @@ def render_activity(data: ProfileData, theme_name: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="772" height="260" viewBox="0 0 772 260" role="img" aria-label="Live GitHub contribution calendar and public stats">
   <defs>
-    {svg_style_common(t)}
+    {svg_defs_common(t, theme_name)}
     <clipPath id="grid-clip-{theme_name}">
       <rect x="{start_x:.1f}" y="{start_y:.1f}" width="{grid_w:.1f}" height="{grid_h:.1f}" rx="4"/>
     </clipPath>
     <linearGradient id="beam-{theme_name}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{t['emerald']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['cyan']}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="{t['emerald']}" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <rect x="0.75" y="0.75" width="770.5" height="258.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
-
   <text x="24" y="30" class="sans" font-size="15" font-weight="700" fill="{t['ink']}">Public Activity · Last 12 Months</text>
-  <circle cx="710" cy="25" r="4" fill="{t['live']}" class="live-dot"/>
-  <text x="720" y="29" class="mono" font-size="10" font-weight="600" fill="{t['live']}">LIVE</text>
+  <circle cx="710" cy="25" r="4" fill="{t['emerald']}" class="ping-ring"/>
+  <circle cx="710" cy="25" r="3.8" fill="{t['emerald']}" class="live-dot"/>
+  <text x="720" y="29" class="mono" font-size="10" font-weight="700" fill="{t['emerald']}">LIVE</text>
 
   {''.join(kpi_svg)}
   {''.join(month_labels)}
@@ -636,7 +689,6 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
     top_langs = data.languages[:6]
     total = max(data.total_lang_bytes, 1)
 
-    # Stacked summary bar
     stack_x = 24.0
     stack_w = 368.0
     stack_segs = []
@@ -645,7 +697,7 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
         w = max(0.0, (sz / total) * stack_w)
         if w < 1.2:
             continue
-        col = LANG_COLORS.get(lang, t["accent"])
+        col = LANG_COLORS.get(lang, t["cyan"])
         stack_segs.append(
             f'<rect x="{cur_x:.2f}" y="58" width="{w:.2f}" height="10" fill="{col}"/>'
         )
@@ -655,9 +707,9 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
     ry = 94
     for idx, (lang, sz) in enumerate(top_langs):
         pct = (sz / total) * 100.0
-        col = LANG_COLORS.get(lang, t["accent"])
+        col = LANG_COLORS.get(lang, t["cyan"])
         bar_w = max(4.0, (pct / 100.0) * 170.0)
-        delay = f"{idx * 0.08:.2f}s"
+        delay = f"{idx * 0.09:.2f}s"
         rows.append(
             f'<circle cx="30" cy="{ry - 4}" r="4.5" fill="{col}"/>'
             f'<text x="42" y="{ry}" class="sans" font-size="12.5" font-weight="600" fill="{t["ink"]}">{esc(lang)}</text>'
@@ -669,7 +721,7 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="416" height="260" viewBox="0 0 416 260" role="img" aria-label="Public repository language breakdown">
   <defs>
-    {svg_style_common(t)}
+    {svg_defs_common(t, theme_name)}
     <clipPath id="stack-clip-{theme_name}">
       <rect x="{stack_x}" y="58" width="{stack_w}" height="10" rx="5"/>
     </clipPath>
@@ -677,7 +729,7 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
 
   <rect x="0.75" y="0.75" width="414.5" height="258.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
   <text x="24" y="30" class="sans" font-size="15" font-weight="700" fill="{t['ink']}">Code Footprint</text>
-  <text x="392" y="30" text-anchor="end" class="mono" font-size="10.5" fill="{t['muted']}">{esc(fmt_bytes(data.total_lang_bytes))}</text>
+  <text x="392" y="30" text-anchor="end" class="mono" font-size="10.5" fill="{t['cyan']}">{esc(fmt_bytes(data.total_lang_bytes))}</text>
 
   <text x="24" y="49" class="mono" font-size="9.5" fill="{t['muted']}">PUBLIC NON-FORK REPOS · MEASURED BY BYTE</text>
   <rect x="{stack_x}" y="58" width="{stack_w}" height="10" rx="5" fill="{t['track']}"/>
@@ -686,107 +738,161 @@ def render_stack(data: ProfileData, theme_name: str) -> str:
   </g>
 
   {''.join(rows)}
-
-  <text x="24" y="242" class="mono" font-size="9.5" fill="{t['muted']}">Private labs excluded · auto-calculated</text>
+  <text x="24" y="242" class="mono" font-size="9.5" fill="{t['muted']}">Private repos excluded · auto-calculated</text>
 </svg>
 """
 
 
-def render_project_card(
-    repo_key: str,
-    info: dict[str, Any] | None,
-    theme_name: str,
-    is_local_lab: bool = False,
-) -> str:
+def render_argus_flagship(info: dict[str, Any] | None, theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 590, 198
+    w, h = 1200, 214
+    commits = info["commits"] if info else 0
+    pushed = info["pushed_at"] if info else "—"
+    raw_langs = (info or {}).get("languages", {})
+    total_l = max(sum(raw_langs.values()), 1)
+    langs = [
+        (k, (v / total_l) * 100.0, LANG_COLORS.get(k, t["cyan"]))
+        for k, v in sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)[:5]
+    ]
+    if not langs:
+        langs = [("Python", 55.0, "#3572A5"), ("Go", 25.0, "#00ADD8"), ("TypeScript", 20.0, "#3178C6")]
 
-    if is_local_lab:
-        title = "Attack & Defense Labs"
-        badge = "LOCAL LAB"
-        subtitle = "Active Directory · Web App · Android"
-        line1 = "AD lab (roastable accounts, ACL abuse, ADCS ESC1 → DCSync),"
-        line2 = "DVWA assessments, and GBB Android APK lab (MobSF / JADX)."
-        tags = "Windows Server · Kali · Burp · BloodHound"
-        footer_left = "EVIDENCE-FIRST REPORTS"
-        footer_right = "OPEN DOSSIER ↓"
-        langs = [("AD", 40, t["accent"]), ("Web", 35, "#3178C6"), ("Android", 25, "#2E8B57")]
-        is_flagship = False
-    else:
-        meta = PROJECT_META[repo_key]
-        title = meta["title"]
-        badge = meta["badge"]
-        subtitle = meta["subtitle"]
-        line1 = meta["line1"]
-        line2 = meta["line2"]
-        tags = meta["tags"]
-        commits = info["commits"] if info else 0
-        pushed = info["pushed_at"] if info else "—"
-        footer_left = f"{commits} COMMITS · PUSHED {pushed}"
-        footer_right = "VIEW REPO ↗" if repo_key != "chandureddy-sec.github.io" else "OPEN SITE ↗"
-        raw_langs = (info or {}).get("languages", {})
-        total_l = max(sum(raw_langs.values()), 1)
-        langs = [
-            (k, (v / total_l) * 100.0, LANG_COLORS.get(k, t["accent"]))
-            for k, v in sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)[:4]
-        ]
-        if not langs:
-            langs = [("HTML", 100.0, "#D84B28")]
-        is_flagship = repo_key == "argus"
-
-    accent_color = t["accent"] if (is_flagship or is_local_lab) else t["live"] if badge == "LIVE SITE" else "#3572A5"
-    badge_bg = t["accent_soft"] if is_flagship else t["live_soft"] if badge == "LIVE SITE" else t["card_alt"]
-    badge_fg = t["accent"] if is_flagship else t["live"] if badge == "LIVE SITE" else t["steel"]
-    badge_w = max(78, int(len(badge) * 7.2 + 20))
-
-    bar_x = 24.0
-    bar_w = 542.0
+    bar_x, bar_w = 28.0, 1144.0
     segs = []
     cx = bar_x
     for _, pct, col in langs:
         sw = max(2.0, (pct / 100.0) * bar_w)
+        segs.append(f'<rect x="{cx:.2f}" y="156" width="{sw:.2f}" height="6" fill="{col}"/>')
+        cx += sw
+
+    caps = [
+        ("Recon · VAPT", t["emerald"], t["emerald_soft"]),
+        ("Unified SAST", t["cyan"], t["cyan_soft"]),
+        ("MISP 3 · TIP", t["violet"], t["violet_soft"]),
+        ("OCSF SIEM", t["amber"], t["amber_soft"]),
+        ("SARIF · SBOM", t["rose"], t["rose_soft"]),
+    ]
+    pill_svg = []
+    px = 28
+    for label, fg, bg in caps:
+        pw = int(len(label) * 7.2 + 28)
+        pill_svg.append(
+            f'<rect x="{px}" y="114" width="{pw}" height="26" rx="13" fill="{bg}" stroke="{fg}" stroke-opacity="0.65" stroke-width="1"/>'
+            f'<circle cx="{px + 12}" cy="127" r="3.2" fill="{fg}"/>'
+            f'<text x="{px + 21}" y="131" class="mono" font-size="10.2" font-weight="600" fill="{fg}">{esc(label)}</text>'
+        )
+        px += pw + 10
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Argus flagship security platform card">
+  <defs>
+    {svg_defs_common(t, theme_name)}
+    <radialGradient id="arg-glow-{theme_name}" cx="92%" cy="30%" r="36%">
+      <stop offset="0%" stop-color="{t['emerald']}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{t['card']}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="arg-card-clip-{theme_name}">
+      <rect width="{w}" height="{h}" rx="18"/>
+    </clipPath>
+    <clipPath id="arg-bar-clip-{theme_name}">
+      <rect x="{bar_x}" y="156" width="{bar_w}" height="6" rx="3"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#arg-card-clip-{theme_name})">
+    <rect width="{w}" height="{h}" fill="{t['card']}"/>
+    <rect width="{w}" height="{h}" fill="url(#arg-glow-{theme_name})"/>
+    <rect x="0" y="0" width="{w}" height="4" fill="url(#prism-{theme_name})"/>
+    <rect x="0" y="0" width="260" height="4" fill="#FFFFFF" opacity="0.35" class="prism-sheen"/>
+
+    <!-- Mini Argus Radar Mark -->
+    <g transform="translate(28, 28)">
+      <rect width="54" height="54" rx="14" fill="{t['bg']}" stroke="url(#prism-{theme_name})" stroke-width="2"/>
+      <circle cx="25" cy="27" r="10.5" fill="none" stroke="url(#prism-{theme_name})" stroke-width="3.2"/>
+      <path d="M 33 34 L 41 42" stroke="url(#prism-{theme_name})" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 25 22 L 30 27 L 25 32 L 20 27 Z" fill="{t['rose']}"/>
+      <circle cx="42" cy="13" r="3.6" fill="{t['emerald']}" class="live-dot"/>
+    </g>
+
+    <text x="98" y="51" class="sans" font-size="27" font-weight="800" fill="{t['ink']}" letter-spacing="-0.6">Argus</text>
+    <text x="186" y="50" class="mono" font-size="11.5" font-weight="600" fill="{t['emerald']}">SELF-HOSTED SECURITY COMMAND CENTER</text>
+    <text x="98" y="75" class="sans" font-size="14" fill="{t['steel']}">Unifies passive/active recon (ReconX in Go), deduplicated SAST (Semgrep · Trivy · SonarQube with SARIF &amp; CycloneDX SBOM),</text>
+    <text x="98" y="95" class="sans" font-size="14" fill="{t['steel']}">20+ threat-intel feeds with MISP 3.0 &amp; TAXII 2.1, OCSF SIEM correlation, TLP 2.0 clearances, and dual-admin blocklists.</text>
+
+    <!-- Flagship badge -->
+    <rect x="1038" y="26" width="134" height="28" rx="14" fill="{t['emerald_soft']}" stroke="{t['emerald']}" stroke-width="1"/>
+    <circle cx="1055" cy="40" r="3.8" fill="{t['emerald']}" class="ping-ring"/>
+    <circle cx="1055" cy="40" r="3.4" fill="{t['emerald']}" class="live-dot"/>
+    <text x="1108" y="44" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{t['emerald']}" letter-spacing="0.5">FLAGSHIP</text>
+
+    {''.join(pill_svg)}
+
+    <rect x="{bar_x}" y="156" width="{bar_w}" height="6" rx="3" fill="{t['track']}"/>
+    <g clip-path="url(#arg-bar-clip-{theme_name})">
+      {''.join(segs)}
+    </g>
+
+    <text x="28" y="191" class="mono" font-size="11" font-weight="500" fill="{t['muted']}">{commits} COMMITS · LAST PUSH {esc(pushed)} · GO · PYTHON 3.12 · REACT 18 · POSTGRESQL · DOCKER</text>
+    <text x="1172" y="191" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{t['emerald']}">OPEN REPOSITORY ↗</text>
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="17.5" fill="none" stroke="{t['emerald']}" stroke-opacity="0.5" stroke-width="1.4"/>
+</svg>
+"""
+
+
+def render_secondary_card(
+    slug: str,
+    title: str,
+    badge: str,
+    subtitle: str,
+    line1: str,
+    line2: str,
+    tags: str,
+    footer_left: str,
+    footer_right: str,
+    accent_key: str,
+    segs_data: list[tuple[float, str]],
+    theme_name: str,
+) -> str:
+    t = THEMES[theme_name]
+    w, h = 590, 198
+    accent = t[accent_key]
+    accent_soft = t[f"{accent_key}_soft"]
+    badge_w = max(84, int(len(badge) * 7.2 + 22))
+    bar_x, bar_w = 24.0, 542.0
+    segs = []
+    cx = bar_x
+    for pct, col in segs_data:
+        sw = max(2.0, (pct / 100.0) * bar_w)
         segs.append(f'<rect x="{cx:.2f}" y="142" width="{sw:.2f}" height="6" fill="{col}"/>')
         cx += sw
 
-    border_col = t["accent"] if is_flagship else t["border"]
-    border_w = "1.5" if is_flagship else "1.2"
-
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)} — {esc(subtitle)}">
   <defs>
-    {svg_style_common(t)}
-    <clipPath id="pc-bar-{repo_key[:6]}-{theme_name}">
+    {svg_defs_common(t, theme_name)}
+    <clipPath id="sc-bar-{slug}-{theme_name}">
       <rect x="{bar_x}" y="142" width="{bar_w}" height="6" rx="3"/>
     </clipPath>
   </defs>
 
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t['card']}" stroke="{border_col}" stroke-width="{border_w}"/>
-  <!-- Top accent stripe -->
-  <rect x="24" y="0" width="96" height="3.5" rx="1.75" fill="{accent_color}"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <rect x="24" y="0" width="104" height="3.5" rx="1.75" fill="{accent}"/>
 
-  <!-- Title & Badge -->
   <text x="24" y="40" class="sans" font-size="22" font-weight="800" fill="{t['ink']}" letter-spacing="-0.4">{esc(title)}</text>
-  <rect x="{w - 24 - badge_w}" y="20" width="{badge_w}" height="24" rx="12" fill="{badge_bg}" stroke="{badge_fg}" stroke-width="0.8"/>
-  <text x="{w - 24 - badge_w / 2:.1f}" y="35.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{badge_fg}" letter-spacing="0.5">{esc(badge)}</text>
+  <rect x="{w - 24 - badge_w}" y="20" width="{badge_w}" height="24" rx="12" fill="{accent_soft}" stroke="{accent}" stroke-opacity="0.7" stroke-width="0.9"/>
+  <text x="{w - 24 - badge_w / 2:.1f}" y="35.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{accent}" letter-spacing="0.5">{esc(badge)}</text>
 
-  <!-- Subtitle -->
-  <text x="24" y="61" class="mono" font-size="11" font-weight="500" fill="{t['accent']}">{esc(subtitle)}</text>
-
-  <!-- Description -->
+  <text x="24" y="61" class="mono" font-size="11" font-weight="600" fill="{accent}">{esc(subtitle)}</text>
   <text x="24" y="90" class="sans" font-size="13.5" fill="{t['steel']}">{esc(line1)}</text>
   <text x="24" y="110" class="sans" font-size="13.5" fill="{t['steel']}">{esc(line2)}</text>
-
-  <!-- Stack tags -->
   <text x="24" y="133" class="mono" font-size="10" fill="{t['muted']}">{esc(tags)}</text>
 
-  <!-- Proportional Language Bar -->
   <rect x="{bar_x}" y="142" width="{bar_w}" height="6" rx="3" fill="{t['track']}"/>
-  <g clip-path="url(#pc-bar-{repo_key[:6]}-{theme_name})">
+  <g clip-path="url(#sc-bar-{slug}-{theme_name})">
     {''.join(segs)}
   </g>
 
-  <!-- Footer -->
   <text x="24" y="176" class="mono" font-size="10.5" font-weight="500" fill="{t['muted']}">{esc(footer_left)}</text>
-  <text x="{w - 24}" y="176" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{t['ink']}">{esc(footer_right)}</text>
+  <text x="{w - 24}" y="176" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{accent}">{esc(footer_right)}</text>
 </svg>
 """
 
@@ -806,24 +912,29 @@ def render_recent(data: ProfileData, theme_name: str) -> str:
             if i % 2 == 0
             else ""
         )
-        pill_col = t["accent"] if c["repo_short"] == "argus" else t["live"] if c["repo_short"] == "portfolio" else "#3572A5"
+        pill_col = (
+            t["emerald"] if c["repo_short"] == "argus"
+            else t["amber"] if c["repo_short"] == "portfolio"
+            else t["violet"]
+        )
         msg = trunc(c["message"], 96)
         rows_svg.append(
             f"{bg_row}"
             f'<text x="32" y="{ry - 2}" class="mono" font-size="11" fill="{t["muted"]}">{esc(c["date"])}</text>'
-            f'<rect x="132" y="{ry - 16}" width="84" height="20" rx="10" fill="{t["bg"]}" stroke="{pill_col}" stroke-width="1"/>'
-            f'<text x="174" y="{ry - 2.5}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{t["ink"]}">{esc(c["repo_short"])}</text>'
-            f'<text x="234" y="{ry - 2}" class="mono" font-size="11" font-weight="600" fill="{t["accent"]}">{esc(c["sha"])}</text>'
-            f'<text x="310" y="{ry - 2}" class="sans" font-size="12.5" fill="{t["ink"]}">{esc(msg)}</text>'
+            f'<rect x="132" y="{ry - 16}" width="88" height="20" rx="10" fill="{t["bg"]}" stroke="{pill_col}" stroke-width="1"/>'
+            f'<text x="176" y="{ry - 2.5}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{pill_col}">{esc(c["repo_short"])}</text>'
+            f'<text x="238" y="{ry - 2}" class="mono" font-size="11" font-weight="600" fill="{t["cyan"]}">{esc(c["sha"])}</text>'
+            f'<text x="314" y="{ry - 2}" class="sans" font-size="12.5" fill="{t["ink"]}">{esc(msg)}</text>'
         )
         ry += row_h
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{h}" viewBox="0 0 1200 {h}" role="img" aria-label="Recent public commits audit log">
-  <defs>{svg_style_common(t)}</defs>
+  <defs>{svg_defs_common(t, theme_name)}</defs>
   <rect x="0.75" y="0.75" width="1198.5" height="{h - 1.5}" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
 
   <text x="28" y="32" class="sans" font-size="15.5" font-weight="700" fill="{t['ink']}">Recent Commit Audit Log</text>
-  <text x="234" y="32" class="mono" font-size="10.5" fill="{t['muted']}">LATEST REAL COMMITS · PUBLIC REPOS ONLY</text>
+  <text x="236" y="32" class="mono" font-size="10.2" fill="{t['muted']}">LATEST REAL COMMITS · PUBLIC REPOS ONLY</text>
+  <circle cx="1048" cy="28" r="3.6" fill="{t['emerald']}" class="live-dot"/>
   <text x="1172" y="32" text-anchor="end" class="mono" font-size="10.5" fill="{t['muted']}">SYNCED {esc(data.updated_date)}</text>
   <line x1="24" y1="46" x2="1176" y2="46" stroke="{t['border_soft']}" stroke-width="1"/>
 
@@ -841,6 +952,7 @@ def render_process(theme_name: str) -> str:
         steps: list[str],
         highlight_idx: int,
         y_top: float,
+        track_col: str,
     ) -> str:
         n = len(steps)
         left = 72.0
@@ -851,6 +963,7 @@ def render_process(theme_name: str) -> str:
             f'<text x="44" y="{y_top + 2}" class="sans" font-size="22" font-weight="800" fill="{t["ink"]}">{esc(title)}</text>',
             f'<text x="{44 + len(title) * 14 + 28}" y="{y_top + 1}" class="sans" font-size="14" fill="{t["muted"]}">{esc(subtitle)}</text>',
             f'<line x1="{left}" y1="{cy}" x2="{right}" y2="{cy}" stroke="{t["border"]}" stroke-width="2"/>',
+            f'<line x1="{left}" y1="{cy}" x2="{left + highlight_idx * step_dx:.1f}" y2="{cy}" stroke="{track_col}" stroke-width="2.2" class="flow-line"/>',
         ]
         for i, label in enumerate(steps):
             cx = left + i * step_dx
@@ -859,9 +972,10 @@ def render_process(theme_name: str) -> str:
             label_y = cy - 30 if is_top else cy + 40
             if hl:
                 parts.append(
-                    f'<rect x="{cx - 24:.1f}" y="{cy - 18:.1f}" width="48" height="36" rx="8" fill="{t["accent"]}"/>'
+                    f'<rect x="{cx - 28:.1f}" y="{cy - 22:.1f}" width="56" height="44" rx="11" fill="{t["rose_soft"]}" stroke="{t["rose"]}" stroke-opacity="0.55" stroke-width="1" class="glow-pulse"/>'
+                    f'<rect x="{cx - 22:.1f}" y="{cy - 16:.1f}" width="44" height="32" rx="8" fill="{t["rose"]}"/>'
                     f'<text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="{t["accent_ink"]}">{i + 1}</text>'
-                    f'<text x="{cx:.1f}" y="{label_y:.1f}" text-anchor="middle" class="sans" font-size="13" font-weight="800" fill="{t["accent"]}">{esc(label)}</text>'
+                    f'<text x="{cx:.1f}" y="{label_y:.1f}" text-anchor="middle" class="sans" font-size="13" font-weight="800" fill="{t["rose"]}">{esc(label)}</text>'
                 )
             else:
                 parts.append(
@@ -874,12 +988,12 @@ def render_process(theme_name: str) -> str:
     soc_steps = ["Alert", "Context", "Evidence", "Investigate", "Correlate", "Verdict", "Action", "Document"]
     pentest_steps = ["Recon", "Enumerate", "Surface", "Vuln", "Validate", "Exploit", "Impact", "Evidence", "Remediate", "Report"]
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="316" viewBox="0 0 1200 316" role="img" aria-label="Dual methodology: SOC 8-step alert handling and Pentest 10-step assessment, both anchored on Evidence">
-  <defs>{svg_style_common(t)}</defs>
-  <rect x="0.75" y="0.75" width="1198.5" height="314.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
-  {draw_track("SOC", "When an alert fires", soc_steps, 2, 42)}
-  <line x1="44" y1="164" x2="1156" y2="164" stroke="{t['border_soft']}" stroke-width="1"/>
-  {draw_track("Pentest", "When testing a system with written authorization", pentest_steps, 7, 200)}
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="318" viewBox="0 0 1200 318" role="img" aria-label="Dual methodology: SOC 8-step alert handling and Pentest 10-step assessment, both anchored on Evidence">
+  <defs>{svg_defs_common(t, theme_name)}</defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="316.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+  {draw_track("SOC", "When an alert fires", soc_steps, 2, 44, t["emerald"])}
+  <line x1="44" y1="165" x2="1156" y2="165" stroke="{t['border_soft']}" stroke-width="1"/>
+  {draw_track("Pentest", "When testing a system with written authorization", pentest_steps, 7, 202, t["cyan"])}
 </svg>
 """
 
@@ -918,8 +1032,11 @@ def update_readme_commits_table(data: ProfileData) -> None:
 
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    data = collect_data()
+    # Remove any retired card SVGs so assets/generated stays spotless
+    for stale in OUT_DIR.glob("card-ntf-ids-*.svg"):
+        stale.unlink(missing_ok=True)
 
+    data = collect_data()
     print(
         f"[info] public_repos={data.public_repos} "
         f"commits={data.total_public_commits} "
@@ -935,63 +1052,84 @@ def main() -> None:
             "portfolio",
             "Portfolio",
             '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-            True,
+            "emerald",
         ),
         (
             "argus",
             "Argus",
             '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-            False,
+            "cyan",
         ),
         (
             "linkedin",
             "LinkedIn",
             '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-            False,
+            "neutral",
         ),
         (
             "resume",
             "Résumé PDF",
             '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
-            False,
+            "neutral",
         ),
         (
             "email",
             "Email",
             '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
-            False,
+            "neutral",
         ),
     ]
 
+    port = data.repos.get("chandureddy-sec.github.io")
+    port_commits = port["commits"] if port else 0
+    port_pushed = port["pushed_at"] if port else "—"
+
     for theme_name in ("light", "dark"):
-        (OUT_DIR / f"hero-{theme_name}.svg").write_text(
-            render_hero(data, theme_name), encoding="utf-8"
+        (OUT_DIR / f"hero-{theme_name}.svg").write_text(render_hero(data, theme_name), encoding="utf-8")
+        (OUT_DIR / f"activity-{theme_name}.svg").write_text(render_activity(data, theme_name), encoding="utf-8")
+        (OUT_DIR / f"stack-{theme_name}.svg").write_text(render_stack(data, theme_name), encoding="utf-8")
+        (OUT_DIR / f"recent-{theme_name}.svg").write_text(render_recent(data, theme_name), encoding="utf-8")
+        (OUT_DIR / f"process-{theme_name}.svg").write_text(render_process(theme_name), encoding="utf-8")
+        (OUT_DIR / f"card-argus-{theme_name}.svg").write_text(
+            render_argus_flagship(data.repos.get("argus"), theme_name), encoding="utf-8"
         )
-        (OUT_DIR / f"activity-{theme_name}.svg").write_text(
-            render_activity(data, theme_name), encoding="utf-8"
-        )
-        (OUT_DIR / f"stack-{theme_name}.svg").write_text(
-            render_stack(data, theme_name), encoding="utf-8"
-        )
-        (OUT_DIR / f"recent-{theme_name}.svg").write_text(
-            render_recent(data, theme_name), encoding="utf-8"
-        )
-        (OUT_DIR / f"process-{theme_name}.svg").write_text(
-            render_process(theme_name), encoding="utf-8"
-        )
-        for key in ("argus", "Network-Traffic-Filtering-Intrusion-Detection-System-NTF-IDS-", "chandureddy-sec.github.io"):
-            slug = short_repo(key).lower()
-            (OUT_DIR / f"card-{slug}-{theme_name}.svg").write_text(
-                render_project_card(key, data.repos.get(key), theme_name),
-                encoding="utf-8",
-            )
-        (OUT_DIR / f"card-labs-{theme_name}.svg").write_text(
-            render_project_card("labs", None, theme_name, is_local_lab=True),
+        (OUT_DIR / f"card-portfolio-{theme_name}.svg").write_text(
+            render_secondary_card(
+                slug="port",
+                title="Portfolio Site",
+                badge="LIVE SITE",
+                subtitle="chandureddy-sec.github.io",
+                line1="Static warm-stone portfolio with self-hosted Onest fonts,",
+                line2="zero trackers, dark/light toggle, and a downloadable PDF.",
+                tags="HTML · CSS · Vanilla JS · GitHub Pages",
+                footer_left=f"{port_commits} COMMITS · PUSHED {port_pushed}",
+                footer_right="OPEN SITE ↗",
+                accent_key="amber",
+                segs_data=[(72.0, "#E34C26"), (20.0, "#F59E0B"), (8.0, "#10B981")],
+                theme_name=theme_name,
+            ),
             encoding="utf-8",
         )
-        for slug, label, icon, accent in pills:
+        (OUT_DIR / f"card-labs-{theme_name}.svg").write_text(
+            render_secondary_card(
+                slug="labs",
+                title="Attack & Defense Labs",
+                badge="LOCAL LAB",
+                subtitle="Active Directory · Web App · Android",
+                line1="AD lab (Kerberoast, ACL abuse, ADCS ESC1 → DCSync),",
+                line2="DVWA assessments, and GBB Android APK lab (MobSF / JADX).",
+                tags="Windows Server · Kali · Burp · BloodHound",
+                footer_left="EVIDENCE-FIRST REPORTS",
+                footer_right="OPEN DOSSIER ↓",
+                accent_key="violet",
+                segs_data=[(42.0, THEMES[theme_name]["rose"]), (33.0, THEMES[theme_name]["cyan"]), (25.0, THEMES[theme_name]["emerald"])],
+                theme_name=theme_name,
+            ),
+            encoding="utf-8",
+        )
+        for slug, label, icon, tone in pills:
             (OUT_DIR / f"btn-{slug}-{theme_name}.svg").write_text(
-                render_pill(label, icon, theme_name, accent=accent), encoding="utf-8"
+                render_pill(label, icon, theme_name, tone=tone), encoding="utf-8"
             )
 
     update_readme_commits_table(data)

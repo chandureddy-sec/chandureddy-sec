@@ -1,73 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-label="E Chandu Reddy — SOC Analyst (L1) and Security Tool Builder">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="378" viewBox="0 0 1200 378" role="img" aria-label="E Chandu Reddy — SOC Analyst (L1) and Security Tool Builder">
   <defs>
     
+    <linearGradient id="prism-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="38%" stop-color="#22D3EE"/>
+      <stop offset="72%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080D14"/>
+      <stop offset="100%" stop-color="#0D1622"/>
+    </linearGradient>
     <style>
-      .sans { font-family: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'IBM Plex Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       @keyframes pulseDot {
         0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.92); }
+        50% { opacity: 0.4; transform: scale(0.85); }
       }
-      @keyframes pulseRing {
-        0% { opacity: 0.7; stroke-width: 1.5; r: 10; }
-        100% { opacity: 0; stroke-width: 0.5; r: 22; }
+      @keyframes pingRing {
+        0% { transform: scale(0.7); opacity: 0.75; }
+        100% { transform: scale(2.3); opacity: 0; }
+      }
+      @keyframes radarSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -28; }
       }
       @keyframes barReveal {
-        from { opacity: 0.25; transform: scaleX(0); }
+        from { opacity: 0.2; transform: scaleX(0); }
         to { opacity: 1; transform: scaleX(1); }
       }
       @keyframes sweep {
         0% { transform: translateX(-160px); opacity: 0; }
-        15% { opacity: 0.14; }
-        85% { opacity: 0.14; }
+        15% { opacity: 0.22; }
+        85% { opacity: 0.22; }
         100% { transform: translateX(820px); opacity: 0; }
       }
-      .live-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.2s ease-in-out infinite; }
+      @keyframes shimmer {
+        0% { transform: translateX(-120%); }
+        100% { transform: translateX(120%); }
+      }
+      @keyframes cardGlow {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      .live-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.1s ease-in-out infinite; }
+      .ping-ring { transform-box: fill-box; transform-origin: center; animation: pingRing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+      .radar-sweep { transform-origin: 0px 0px; animation: radarSpin 8.5s linear infinite; }
+      .flow-line { stroke-dasharray: 6 8; animation: dashFlow 1.8s linear infinite; }
       .bar-anim { transform-box: fill-box; transform-origin: left center; animation: barReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
-      .scan-beam { animation: sweep 7.5s linear infinite; }
+      .scan-beam { animation: sweep 7s linear infinite; }
+      .prism-sheen { animation: shimmer 4.5s ease-in-out infinite; }
+      .glow-pulse { animation: cardGlow 2.8s ease-in-out infinite; }
       @media (prefers-reduced-motion: reduce) {
-        .live-dot, .bar-anim, .scan-beam { animation: none !important; }
+        .live-dot, .ping-ring, .radar-sweep, .flow-line, .bar-anim, .scan-beam, .prism-sheen, .glow-pulse {
+          animation: none !important;
+        }
       }
     </style>
     
     <pattern id="grid-dark" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#2E2828" stroke-width="0.7" opacity="0.55"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#172434" stroke-width="0.8" opacity="0.35"/>
     </pattern>
+    <radialGradient id="glow-em-dark" cx="14%" cy="18%" r="44%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#080D14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cy-dark" cx="62%" cy="85%" r="36%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#080D14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep-grad-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="hero-clip-dark">
+      <rect width="1200" height="378" rx="22"/>
+    </clipPath>
   </defs>
 
-  <rect x="0.75" y="0.75" width="1198.5" height="368.5" rx="22" fill="#141212" stroke="#3A3333" stroke-width="1.5"/>
-  <rect x="1" y="1" width="1198" height="368" rx="22" fill="url(#grid-dark)"/>
+  <g clip-path="url(#hero-clip-dark)">
+    <rect width="1200" height="378" fill="url(#bg-dark)"/>
+    <rect width="1200" height="378" fill="url(#grid-dark)"/>
+    <rect width="1200" height="378" fill="url(#glow-em-dark)"/>
+    <rect width="1200" height="378" fill="url(#glow-cy-dark)"/>
 
-  <!-- Status Pill -->
-  <rect x="44" y="34" width="382" height="30" rx="15" fill="#1D1A1A" stroke="#3A3333" stroke-width="1"/>
-  <circle cx="62" cy="49" r="5" fill="#3FB950" class="live-dot"/>
-  <text x="76" y="53.5" class="mono" font-size="11.5" font-weight="500" fill="#EFEBE8" letter-spacing="0.3">OPEN TO SOC · VAPT · JUNIOR PENTEST</text>
+    <!-- Ambient rotating radar behind typography -->
+    <g transform="translate(610, 190)" fill="none" opacity="0.52">
+      <circle r="190" stroke="#1E2D3D" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle r="135" stroke="#10B981" stroke-opacity="0.25" stroke-width="1"/>
+      <circle r="80" stroke="#22D3EE" stroke-opacity="0.25" stroke-width="1"/>
+      <g class="radar-sweep">
+        <path d="M 0 0 L 140 -100 A 172 172 0 0 1 172 0 Z" fill="url(#sweep-grad-dark)"/>
+      </g>
+      <circle cx="95" cy="-42" r="4" fill="#10B981" class="live-dot"/>
+      <circle cx="-55" cy="60" r="3.5" fill="#22D3EE" class="live-dot" style="animation-delay:0.8s"/>
+      <circle cx="42" cy="88" r="3.5" fill="#A78BFA" class="live-dot" style="animation-delay:1.4s"/>
+    </g>
 
-  <!-- Handle tag -->
-  <text x="44" y="96" class="mono" font-size="12" font-weight="500" fill="#E04F45" letter-spacing="0.8">~/CHANDUREDDY-SEC  ·  HYDERABAD, IN</text>
+    <!-- Status Pill -->
+    <rect x="44" y="34" width="386" height="30" rx="15" fill="#0F1824" stroke="#1E2D3D" stroke-width="1"/>
+    <circle cx="62" cy="49" r="5" fill="#10B981" class="ping-ring"/>
+    <circle cx="62" cy="49" r="4.5" fill="#10B981" class="live-dot"/>
+    <text x="76" y="53.5" class="mono" font-size="11.2" font-weight="600" fill="#F8FAFC" letter-spacing="0.4">OPEN TO SOC · VAPT · JUNIOR PENTEST</text>
 
-  <!-- Main Heading -->
-  <text x="44" y="160" class="sans" font-size="60" font-weight="800" fill="#EFEBE8" letter-spacing="-1.8">E Chandu</text>
-  <text x="44" y="218" class="sans" font-size="60" font-weight="800" fill="#EFEBE8" letter-spacing="-1.8">Reddy<tspan fill="#E04F45">.</tspan></text>
+    <!-- Handle tag -->
+    <text x="44" y="96" class="mono" font-size="12" font-weight="600" fill="#10B981" letter-spacing="0.9">~/CHANDUREDDY-SEC  ·  HYDERABAD, IN</text>
 
-  <!-- Value Proposition -->
-  <text x="44" y="258" class="sans" font-size="16.5" font-weight="400" fill="#B8ADAD">I work the alert queue as a <tspan font-weight="600" fill="#EFEBE8">SOC analyst (L1)</tspan> and build recon</text>
-  <text x="44" y="282" class="sans" font-size="16.5" font-weight="400" fill="#B8ADAD">tooling &amp; attack labs to understand what triggers the alerts.</text>
+    <!-- Main Heading -->
+    <text x="44" y="162" class="sans" font-size="60" font-weight="800" fill="#F8FAFC" letter-spacing="-1.8">E Chandu</text>
+    <text x="44" y="220" class="sans" font-size="60" font-weight="800" fill="#F8FAFC" letter-spacing="-1.8">Reddy<tspan fill="#10B981">.</tspan></text>
 
-  <!-- Bottom Telemetry Strip -->
-  <line x1="44" y1="308" x2="710" y2="308" stroke="#3A3333" stroke-width="1"/>
-  <text x="44" y="334" class="mono" font-size="11" fill="#8C8080">ROLE</text>
-  <text x="86" y="334" class="mono" font-size="11" font-weight="600" fill="#EFEBE8">GBB (SOC L1 Intern)</text>
-  <text x="242" y="334" class="mono" font-size="11" fill="#3A3333">|</text>
-  <text x="258" y="334" class="mono" font-size="11" fill="#8C8080">DEGREE</text>
-  <text x="312" y="334" class="mono" font-size="11" font-weight="600" fill="#EFEBE8">B.Tech Cyber · 8.04</text>
-  <text x="466" y="334" class="mono" font-size="11" fill="#3A3333">|</text>
-  <text x="482" y="334" class="mono" font-size="11" fill="#8C8080">SYNC</text>
-  <text x="520" y="334" class="mono" font-size="11" font-weight="600" fill="#EFEBE8">2026-12-29</text>
+    <!-- Value Proposition -->
+    <text x="44" y="260" class="sans" font-size="16.5" font-weight="400" fill="#CBD5E1">I work the alert queue as a <tspan font-weight="700" fill="#F8FAFC">SOC analyst (L1)</tspan> and build security</text>
+    <text x="44" y="284" class="sans" font-size="16.5" font-weight="400" fill="#CBD5E1">platforms &amp; attack labs to understand what triggers the alerts.</text>
 
-  <!-- Right Panel: How I work an alert -->
-  <rect x="748" y="28" width="414" height="314" rx="18" fill="#1D1A1A" stroke="#3A3333" stroke-width="1.2"/>
-  <text x="778" y="60" class="sans" font-size="16" font-weight="700" fill="#EFEBE8">How I work an alert</text>
-  <text x="778" y="79" class="mono" font-size="10.5" fill="#8C8080">THE STEP I NEVER SKIP IS HIGHLIGHTED</text>
-  <line x1="794" y1="122" x2="794" y2="152" stroke="#3A3333" stroke-width="1.5"/><rect x="778" y="104" width="32" height="28" rx="6" fill="#292424" stroke="#3A3333" stroke-width="1"/><text x="794" y="123" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#B8ADAD">01</text><text x="822" y="116" class="sans" font-size="13.5" font-weight="600" fill="#EFEBE8">Alert</text><text x="822" y="131" class="mono" font-size="10.5" fill="#8C8080">Queue triage &amp; source check</text><line x1="794" y1="170" x2="794" y2="200" stroke="#E04F45" stroke-width="1.5"/><rect x="778" y="152" width="32" height="28" rx="6" fill="#292424" stroke="#3A3333" stroke-width="1"/><text x="794" y="171" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#B8ADAD">02</text><text x="822" y="164" class="sans" font-size="13.5" font-weight="600" fill="#EFEBE8">Context</text><text x="822" y="179" class="mono" font-size="10.5" fill="#8C8080">Host, user, process tree</text><line x1="794" y1="218" x2="794" y2="248" stroke="#E04F45" stroke-width="1.5"/><rect x="768" y="192" width="372" height="44" rx="10" fill="#381D1B" stroke="#E04F45" stroke-width="1.2"/><rect x="778" y="200" width="32" height="28" rx="6" fill="#E04F45"/><text x="794" y="219" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#141212">03</text><text x="822" y="212" class="sans" font-size="14" font-weight="700" fill="#EFEBE8">Evidence</text><text x="822" y="227" class="mono" font-size="10.5" fill="#E04F45">Raw logs, hashes &amp; PCAP</text><circle cx="1118" cy="214" r="4.5" fill="#E04F45" class="live-dot"/><line x1="794" y1="266" x2="794" y2="296" stroke="#3A3333" stroke-width="1.5"/><rect x="778" y="248" width="32" height="28" rx="6" fill="#292424" stroke="#3A3333" stroke-width="1"/><text x="794" y="267" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#B8ADAD">04</text><text x="822" y="260" class="sans" font-size="13.5" font-weight="600" fill="#EFEBE8">Verdict</text><text x="822" y="275" class="mono" font-size="10.5" fill="#8C8080">TP / FP backed by proof</text><rect x="778" y="296" width="32" height="28" rx="6" fill="#292424" stroke="#3A3333" stroke-width="1"/><text x="794" y="315" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#B8ADAD">05</text><text x="822" y="308" class="sans" font-size="13.5" font-weight="600" fill="#EFEBE8">Record</text><text x="822" y="323" class="mono" font-size="10.5" fill="#8C8080">Ticket, escalation, report</text>
+    <!-- Bottom Telemetry Strip -->
+    <line x1="44" y1="312" x2="710" y2="312" stroke="#1E2D3D" stroke-width="1"/>
+    <text x="44" y="338" class="mono" font-size="10.8" fill="#94A3B8">ROLE</text>
+    <text x="86" y="338" class="mono" font-size="10.8" font-weight="600" fill="#F8FAFC">GBB (SOC L1 Intern)</text>
+    <text x="242" y="338" class="mono" font-size="10.8" fill="#1E2D3D">|</text>
+    <text x="258" y="338" class="mono" font-size="10.8" fill="#94A3B8">DEGREE</text>
+    <text x="312" y="338" class="mono" font-size="10.8" font-weight="600" fill="#F8FAFC">B.Tech Cyber · 8.04</text>
+    <text x="466" y="338" class="mono" font-size="10.8" fill="#1E2D3D">|</text>
+    <text x="482" y="338" class="mono" font-size="10.8" fill="#94A3B8">SYNC</text>
+    <text x="520" y="338" class="mono" font-size="10.8" font-weight="600" fill="#22D3EE">2026-12-29</text>
+
+    <!-- Right Panel: How I work an alert -->
+    <rect x="748" y="28" width="414" height="318" rx="18" fill="#0F1824" stroke="#1E2D3D" stroke-width="1.2"/>
+    <text x="776" y="60" class="sans" font-size="16" font-weight="700" fill="#F8FAFC">How I work an alert</text>
+    <text x="776" y="79" class="mono" font-size="10" fill="#94A3B8" letter-spacing="0.4">THE STEP I NEVER SKIP IS HIGHLIGHTED</text>
+    <line x1="794" y1="124" x2="794" y2="152" stroke="#1E2D3D" stroke-width="1.6"/><rect x="776" y="104" width="34" height="28" rx="7" fill="#152233" stroke="#1E2D3D" stroke-width="1"/><text x="793" y="123" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">01</text><text x="822" y="116" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">Alert</text><text x="822" y="131" class="mono" font-size="10.5" fill="#94A3B8">Queue triage &amp; source check</text><line x1="794" y1="172" x2="794" y2="200" stroke="#FB7185" stroke-width="1.6" class="flow-line"/><rect x="776" y="152" width="34" height="28" rx="7" fill="#152233" stroke="#1E2D3D" stroke-width="1"/><text x="793" y="171" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">02</text><text x="822" y="164" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">Context</text><text x="822" y="179" class="mono" font-size="10.5" fill="#94A3B8">Host, user, process tree</text><line x1="794" y1="220" x2="794" y2="248" stroke="#FB7185" stroke-width="1.6" class="flow-line"/><rect x="766" y="192" width="376" height="44" rx="11" fill="#351520" stroke="#FB7185" stroke-width="1.3" class="glow-pulse"/><rect x="776" y="200" width="34" height="28" rx="7" fill="#FB7185"/><text x="793" y="219" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#080D14">03</text><text x="822" y="212" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Evidence</text><text x="822" y="227" class="mono" font-size="10.5" fill="#FB7185">Raw logs, hashes &amp; PCAP</text><circle cx="1120" cy="214" r="4.5" fill="#FB7185" class="ping-ring"/><circle cx="1120" cy="214" r="4" fill="#FB7185" class="live-dot"/><line x1="794" y1="268" x2="794" y2="296" stroke="#1E2D3D" stroke-width="1.6"/><rect x="776" y="248" width="34" height="28" rx="7" fill="#152233" stroke="#1E2D3D" stroke-width="1"/><text x="793" y="267" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">04</text><text x="822" y="260" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">Verdict</text><text x="822" y="275" class="mono" font-size="10.5" fill="#94A3B8">TP / FP backed by proof</text><rect x="776" y="296" width="34" height="28" rx="7" fill="#152233" stroke="#1E2D3D" stroke-width="1"/><text x="793" y="315" text-anchor="middle" class="mono" font-size="11.5" font-weight="500" fill="#CBD5E1">05</text><text x="822" y="308" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">Record</text><text x="822" y="323" class="mono" font-size="10.5" fill="#94A3B8">Ticket, escalation, report</text>
+
+    <!-- Bottom Prism Accent Bar with Animated Sheen -->
+    <rect x="0" y="373" width="1200" height="5" fill="url(#prism-dark)"/>
+    <rect x="0" y="373" width="320" height="5" fill="#FFFFFF" opacity="0.35" class="prism-sheen"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="376.5" rx="21.5" fill="none" stroke="#1E2D3D" stroke-width="1.4"/>
 </svg>
