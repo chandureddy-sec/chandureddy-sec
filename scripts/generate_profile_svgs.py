@@ -184,8 +184,6 @@ def count_commits(repo_name: str, default_branch: str) -> int:
 
 
 def short_repo(name: str) -> str:
-    if name == "chandureddy-sec.github.io":
-        return "portfolio"
     if name == USERNAME:
         return "profile"
     return name
@@ -241,9 +239,13 @@ def collect_data() -> ProfileData:
     user, _ = rest_get(f"users/{USERNAME}")
     raw_repos, _ = rest_get(f"users/{USERNAME}/repos?per_page=100&sort=pushed")
 
-    # Strictly public, non-fork owned repositories
+    # Strictly public, non-fork owned repositories (excluding retired sites)
+    excluded = {"chandureddy-sec.github.io"}
     pub_repos = [
-        r for r in raw_repos if not r.get("private", False) and not r.get("fork", False)
+        r for r in raw_repos
+        if not r.get("private", False)
+        and not r.get("fork", False)
+        and r.get("name") not in excluded
     ]
 
     lang_totals: dict[str, int] = {}
@@ -912,11 +914,7 @@ def render_recent(data: ProfileData, theme_name: str) -> str:
             if i % 2 == 0
             else ""
         )
-        pill_col = (
-            t["emerald"] if c["repo_short"] == "argus"
-            else t["amber"] if c["repo_short"] == "portfolio"
-            else t["violet"]
-        )
+        pill_col = t["emerald"] if c["repo_short"] == "argus" else t["violet"]
         msg = trunc(c["message"], 96)
         rows_svg.append(
             f"{bg_row}"
@@ -1030,11 +1028,73 @@ def update_readme_commits_table(data: ProfileData) -> None:
     README_PATH.write_text(new_text, encoding="utf-8")
 
 
+def render_labs_wide(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    w, h = 1200, 198
+    cols = [
+        (
+            "ACTIVE DIRECTORY",
+            t["rose"],
+            t["rose_soft"],
+            "Windows Server DC · Kali",
+            "Kerberoast, unconstrained delegation,",
+            "GenericAll ACL, GPO & ADCS ESC1 → DCSync.",
+        ),
+        (
+            "WEB APPLICATION",
+            t["cyan"],
+            t["cyan_soft"],
+            "DVWA · Burp · SQLMap · ZAP",
+            "SQLi, XSS, and broken auth testing",
+            "with CVSS scoring & remediation reports.",
+        ),
+        (
+            "ANDROID (GBB LAB)",
+            t["emerald"],
+            t["emerald_soft"],
+            "Proxmox · ADB · MobSF · JADX",
+            "Static & dynamic APK assessments:",
+            "storage, exported comps, secrets & APIs.",
+        ),
+    ]
+    panels = []
+    px = 28
+    pw = 368
+    for label, fg, bg, stack, l1, l2 in cols:
+        panels.append(
+            f'<rect x="{px}" y="68" width="{pw}" height="92" rx="12" fill="{t["card_alt"]}" stroke="{t["border_soft"]}" stroke-width="1"/>'
+            f'<rect x="{px + 14}" y="68" width="48" height="2.8" rx="1.4" fill="{fg}"/>'
+            f'<text x="{px + 14}" y="90" class="mono" font-size="10" font-weight="700" fill="{fg}" letter-spacing="0.5">{esc(label)}</text>'
+            f'<text x="{px + 14}" y="109" class="mono" font-size="10.2" fill="{t["ink"]}">{esc(stack)}</text>'
+            f'<text x="{px + 14}" y="129" class="sans" font-size="12" fill="{t["steel"]}">{esc(l1)}</text>'
+            f'<text x="{px + 14}" y="146" class="sans" font-size="12" fill="{t["steel"]}">{esc(l2)}</text>'
+        )
+        px += pw + 20
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Attack and Defense Labs — Active Directory, Web App, and Android">
+  <defs>{svg_defs_common(t, theme_name)}</defs>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <rect x="28" y="0" width="128" height="3.5" rx="1.75" fill="{t['violet']}"/>
+
+  <text x="28" y="42" class="sans" font-size="22" font-weight="800" fill="{t['ink']}" letter-spacing="-0.4">Attack &amp; Defense Labs</text>
+  <text x="290" y="41" class="mono" font-size="11" font-weight="600" fill="{t['violet']}">ACTIVE DIRECTORY · WEB APP · ANDROID</text>
+  <rect x="1056" y="21" width="116" height="24" rx="12" fill="{t['violet_soft']}" stroke="{t['violet']}" stroke-opacity="0.7" stroke-width="0.9"/>
+  <text x="1114" y="36.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="{t['violet']}" letter-spacing="0.5">LOCAL LABS</text>
+
+  {''.join(panels)}
+
+  <text x="28" y="182" class="mono" font-size="10.5" font-weight="500" fill="{t['muted']}">EVIDENCE-FIRST REPORTS · AUTHORISED LOCAL ENVIRONMENTS ONLY</text>
+  <text x="1172" y="182" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{t['violet']}">OPEN DOSSIER ↓</text>
+</svg>
+"""
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove any retired card SVGs so assets/generated stays spotless
-    for stale in OUT_DIR.glob("card-ntf-ids-*.svg"):
-        stale.unlink(missing_ok=True)
+    # Remove any retired card/button SVGs so assets/generated stays spotless
+    for pattern in ("card-ntf-ids-*.svg", "card-portfolio-*.svg", "btn-portfolio-*.svg", "btn-resume-*.svg"):
+        for stale in OUT_DIR.glob(pattern):
+            stale.unlink(missing_ok=True)
 
     data = collect_data()
     print(
@@ -1049,28 +1109,16 @@ def main() -> None:
 
     pills = [
         (
-            "portfolio",
-            "Portfolio",
-            '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-            "emerald",
-        ),
-        (
             "argus",
             "Argus",
             '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-            "cyan",
+            "emerald",
         ),
         (
             "linkedin",
             "LinkedIn",
             '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-            "neutral",
-        ),
-        (
-            "resume",
-            "Résumé PDF",
-            '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
-            "neutral",
+            "cyan",
         ),
         (
             "email",
@@ -1079,10 +1127,6 @@ def main() -> None:
             "neutral",
         ),
     ]
-
-    port = data.repos.get("chandureddy-sec.github.io")
-    port_commits = port["commits"] if port else 0
-    port_pushed = port["pushed_at"] if port else "—"
 
     for theme_name in ("light", "dark"):
         (OUT_DIR / f"hero-{theme_name}.svg").write_text(render_hero(data, theme_name), encoding="utf-8")
@@ -1093,39 +1137,8 @@ def main() -> None:
         (OUT_DIR / f"card-argus-{theme_name}.svg").write_text(
             render_argus_flagship(data.repos.get("argus"), theme_name), encoding="utf-8"
         )
-        (OUT_DIR / f"card-portfolio-{theme_name}.svg").write_text(
-            render_secondary_card(
-                slug="port",
-                title="Portfolio Site",
-                badge="LIVE SITE",
-                subtitle="chandureddy-sec.github.io",
-                line1="Static warm-stone portfolio with self-hosted Onest fonts,",
-                line2="zero trackers, dark/light toggle, and a downloadable PDF.",
-                tags="HTML · CSS · Vanilla JS · GitHub Pages",
-                footer_left=f"{port_commits} COMMITS · PUSHED {port_pushed}",
-                footer_right="OPEN SITE ↗",
-                accent_key="amber",
-                segs_data=[(72.0, "#E34C26"), (20.0, "#F59E0B"), (8.0, "#10B981")],
-                theme_name=theme_name,
-            ),
-            encoding="utf-8",
-        )
         (OUT_DIR / f"card-labs-{theme_name}.svg").write_text(
-            render_secondary_card(
-                slug="labs",
-                title="Attack & Defense Labs",
-                badge="LOCAL LAB",
-                subtitle="Active Directory · Web App · Android",
-                line1="AD lab (Kerberoast, ACL abuse, ADCS ESC1 → DCSync),",
-                line2="DVWA assessments, and GBB Android APK lab (MobSF / JADX).",
-                tags="Windows Server · Kali · Burp · BloodHound",
-                footer_left="EVIDENCE-FIRST REPORTS",
-                footer_right="OPEN DOSSIER ↓",
-                accent_key="violet",
-                segs_data=[(42.0, THEMES[theme_name]["rose"]), (33.0, THEMES[theme_name]["cyan"]), (25.0, THEMES[theme_name]["emerald"])],
-                theme_name=theme_name,
-            ),
-            encoding="utf-8",
+            render_labs_wide(theme_name), encoding="utf-8"
         )
         for slug, label, icon, tone in pills:
             (OUT_DIR / f"btn-{slug}-{theme_name}.svg").write_text(

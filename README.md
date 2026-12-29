@@ -1,6 +1,6 @@
 <!-- Header Hero -->
 <p align="center">
-  <a href="https://chandureddy-sec.github.io">
+  <a href="https://github.com/chandureddy-sec/argus">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/generated/hero-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="assets/generated/hero-light.svg">
@@ -11,12 +11,6 @@
 
 <!-- Primary Action Bar -->
 <p align="center">
-  <a href="https://chandureddy-sec.github.io">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/generated/btn-portfolio-dark.svg">
-      <img alt="Portfolio" src="assets/generated/btn-portfolio-light.svg" height="38">
-    </picture>
-  </a>&nbsp;&nbsp;
   <a href="https://github.com/chandureddy-sec/argus">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/generated/btn-argus-dark.svg">
@@ -27,12 +21,6 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/generated/btn-linkedin-dark.svg">
       <img alt="LinkedIn" src="assets/generated/btn-linkedin-light.svg" height="38">
-    </picture>
-  </a>&nbsp;&nbsp;
-  <a href="https://chandureddy-sec.github.io/resume.pdf">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/generated/btn-resume-dark.svg">
-      <img alt="Résumé PDF" src="assets/generated/btn-resume-light.svg" height="38">
     </picture>
   </a>&nbsp;&nbsp;
   <a href="mailto:chandureddyeddala@gmail.com">
@@ -94,28 +82,15 @@ Click any card to open the repository or live site — or expand the **Interacti
   </a>
 </p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://chandureddy-sec.github.io">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-portfolio-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/generated/card-portfolio-light.svg">
-          <img alt="Portfolio Site — warm-stone static cybersecurity portfolio" src="assets/generated/card-portfolio-dark.svg" width="100%">
-        </picture>
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="#interactive-lab-dossier">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-labs-dark.svg">
-          <source media="(prefers-color-scheme: light)" srcset="assets/generated/card-labs-light.svg">
-          <img alt="Local Attack and Defense Labs — Active Directory, Web App, and Android" src="assets/generated/card-labs-dark.svg" width="100%">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="#interactive-lab-dossier">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/generated/card-labs-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/generated/card-labs-light.svg">
+      <img alt="Local Attack and Defense Labs — Active Directory, Web App, and Android" src="assets/generated/card-labs-dark.svg" width="100%">
+    </picture>
+  </a>
+</p>
 
 <details>
   <summary><strong>▸ Inspect Argus Architecture</strong> &nbsp;<code>Flagship</code> &nbsp;<code>Go · Python 3.12 · React 18 · Docker</code></summary>
@@ -140,15 +115,6 @@ Click any card to open the repository or live site — or expand the **Interacti
   - **Threat Intel &amp; MISP 3.0:** 20+ feeds (CISA KEV, NVD, OSV, ATT&amp;CK, abuse.ch, OTX), 0–100 explainable scoring, TAXII 2.1 &amp; MISP sync.
   - **SIEM &amp; Response:** OCSF event normalization, Syslog/DLQ, sliding-window correlation, Sigma/Suricata/YARA/Wazuh rules, evidence-backed cases &amp; dual-admin blocklists.
   - **Explore:** [Source repository →](https://github.com/chandureddy-sec/argus) · [ReconX docs →](https://github.com/chandureddy-sec/argus/blob/main/docs/RECONX.md) · [Threat model →](https://github.com/chandureddy-sec/argus/blob/main/threatlens/docs/THREAT_MODEL.md)
-</details>
-
-<details>
-  <summary><strong>▸ Inspect Portfolio Site</strong> &nbsp;<code>Live</code> &nbsp;<code>HTML · CSS · Zero Trackers</code></summary>
-  <br>
-
-  One fast static page with self-hosted `Onest` and `IBM Plex Mono` fonts, zero analytics trackers, automatic dark/light preference, interactive endpoint-triage walkthrough, and a downloadable résumé PDF.
-
-  - **Links:** [Visit live site →](https://chandureddy-sec.github.io) · [Download résumé (PDF) →](https://chandureddy-sec.github.io/resume.pdf) · [Source repo →](https://github.com/chandureddy-sec/chandureddy-sec.github.io)
 </details>
 
 <a id="interactive-lab-dossier"></a>
@@ -178,15 +144,15 @@ Click any card to open the repository or live site — or expand the **Interacti
 <!-- RECENT_COMMITS_START -->
 | Date | Repository | Commit | Message |
 |---|---|---|---|
+| `2026-12-29` | [`argus`](https://github.com/chandureddy-sec/argus) | [`28e6c3b`](https://github.com/chandureddy-sec/argus/commit/28e6c3b8a32fb727b569579dcc1279c0553e1caf) | docs(readme): add animated SVG hero/workflow/architecture and sync SAST capabilities |
+| `2026-12-29` | [`profile`](https://github.com/chandureddy-sec/chandureddy-sec) | [`c816c04`](https://github.com/chandureddy-sec/chandureddy-sec/commit/c816c046af8e8a619beafe841a32dd10f4f36ffe) | feat(profile): upgrade to animated Obsidian Slate theme and remove NTF-IDS card |
 | `2026-12-28` | [`argus`](https://github.com/chandureddy-sec/argus) | [`d949b1b`](https://github.com/chandureddy-sec/argus/commit/d949b1b285f1dd7feee377fb528d0a53c9a328f5) | feat(sast): add persistent scan history, baseline diff, SARIF 2.1.0 export, and CycloneDX SBOM |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`158701d`](https://github.com/chandureddy-sec/argus/commit/158701d59333962b7bf03145389738b558986a70) | fix: harden SAST, AED, MISP, ReconX, and worker backoff against post-merge bugs |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e489ae0`](https://github.com/chandureddy-sec/argus/commit/e489ae0c1f9e5c439688ecb21a36a7d14cdba9c7) | Merge remote-tracking branch 'origin/main' into style/ui-premium |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`3e09c7a`](https://github.com/chandureddy-sec/argus/commit/3e09c7aba736dd1d3f31e9ecfccf7977cf5ed993) | chore(docker): move semgrep venv before app layers with pip timeout/retries for reliable cached… |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`cdc6adb`](https://github.com/chandureddy-sec/argus/commit/cdc6adbdafaa0bbc61698e781720f9dd552fa536) | feat(phases-0-5): add alert retries, scheduled OCSF correlation, detection fixtures & provenanc… |
-| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`89c2dcf`](https://github.com/chandureddy-sec/argus/commit/89c2dcf6aac3d80ce346dfad6fe8d87cd3819e20) | docs(readme): add colourful Argus hero, workflow, and architecture SVGs |
-| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`9910c49`](https://github.com/chandureddy-sec/argus/commit/9910c49b6778f35b8b2b0dfb4c25f980a023b50b) | docs(readme): add bespoke colourful hero, workflow, and architecture SVGs and simplify layout |
 
-_Auto-synced on `2026-12-29 19:48 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-29 20:01 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
