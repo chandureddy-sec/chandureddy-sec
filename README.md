@@ -178,15 +178,15 @@ Click any card to open the repository or live site — or expand the **Interacti
 <!-- RECENT_COMMITS_START -->
 | Date | Repository | Commit | Message |
 |---|---|---|---|
+| `2026-12-29` | [`portfolio`](https://github.com/chandureddy-sec/chandureddy-sec.github.io) | [`ed73425`](https://github.com/chandureddy-sec/chandureddy-sec.github.io/commit/ed734251027d852c9656e21e11254b76ebd94943) | docs(readme): add animated Obsidian Slate README hero and craft strip |
+| `2026-12-29` | [`argus`](https://github.com/chandureddy-sec/argus) | [`28e6c3b`](https://github.com/chandureddy-sec/argus/commit/28e6c3b8a32fb727b569579dcc1279c0553e1caf) | docs(readme): add animated SVG hero/workflow/architecture and sync SAST capabilities |
+| `2026-12-29` | [`profile`](https://github.com/chandureddy-sec/chandureddy-sec) | [`c816c04`](https://github.com/chandureddy-sec/chandureddy-sec/commit/c816c046af8e8a619beafe841a32dd10f4f36ffe) | feat(profile): upgrade to animated Obsidian Slate theme and remove NTF-IDS card |
 | `2026-12-28` | [`argus`](https://github.com/chandureddy-sec/argus) | [`d949b1b`](https://github.com/chandureddy-sec/argus/commit/d949b1b285f1dd7feee377fb528d0a53c9a328f5) | feat(sast): add persistent scan history, baseline diff, SARIF 2.1.0 export, and CycloneDX SBOM |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`158701d`](https://github.com/chandureddy-sec/argus/commit/158701d59333962b7bf03145389738b558986a70) | fix: harden SAST, AED, MISP, ReconX, and worker backoff against post-merge bugs |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`e489ae0`](https://github.com/chandureddy-sec/argus/commit/e489ae0c1f9e5c439688ecb21a36a7d14cdba9c7) | Merge remote-tracking branch 'origin/main' into style/ui-premium |
 | `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`3e09c7a`](https://github.com/chandureddy-sec/argus/commit/3e09c7aba736dd1d3f31e9ecfccf7977cf5ed993) | chore(docker): move semgrep venv before app layers with pip timeout/retries for reliable cached… |
-| `2026-12-27` | [`argus`](https://github.com/chandureddy-sec/argus) | [`cdc6adb`](https://github.com/chandureddy-sec/argus/commit/cdc6adbdafaa0bbc61698e781720f9dd552fa536) | feat(phases-0-5): add alert retries, scheduled OCSF correlation, detection fixtures & provenanc… |
-| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`89c2dcf`](https://github.com/chandureddy-sec/argus/commit/89c2dcf6aac3d80ce346dfad6fe8d87cd3819e20) | docs(readme): add colourful Argus hero, workflow, and architecture SVGs |
-| `2026-12-23` | [`argus`](https://github.com/chandureddy-sec/argus) | [`9910c49`](https://github.com/chandureddy-sec/argus/commit/9910c49b6778f35b8b2b0dfb4c25f980a023b50b) | docs(readme): add bespoke colourful hero, workflow, and architecture SVGs and simplify layout |
 
-_Auto-synced on `2026-12-29 19:48 UTC` via GitHub Actions._
+_Auto-synced on `2026-12-29 19:49 UTC` via GitHub Actions._
 <!-- RECENT_COMMITS_END -->
 
 </details>
